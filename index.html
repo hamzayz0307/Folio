@@ -3269,6 +3269,10 @@
         var pushTimer = null;
         var pushInFlight = false;
         var pushQueued = false;
+        // Okurken yapılan değişiklikler (sayfa, süre, yer imi, not) hemen GitHub'a
+        // gönderilmez; sadece "değişti" diye işaretlenir. Toplu gönderim:
+        // her ~3 dk okumada bir, kitap kapanınca ve uygulama arka plana geçince.
+        var dirty = false;
 
         function getConfig() {
           return {
@@ -3643,6 +3647,7 @@
             branch: c.branch
           };
           if (metaSha) body.sha = metaSha;
+          dirty = false;
           return ghRequest({
             method: 'PUT',
             path: repoBasePath(c) + '/contents/' + GH_META_PATH,
@@ -3667,6 +3672,7 @@
                 return putMetaToGithub(false);
               });
             }
+            dirty = true;
             if (err && err.isNetwork) setStatus('offline');
             throw err;
           });
@@ -3939,12 +3945,28 @@
           return Promise.all([pMeta, pFile]);
         }
 
+        // folio-data.json içeriğini "updatedAt" zaman damgası hariç karşılaştırmak için
+        function comparableMeta(obj) {
+          if (!obj || typeof obj !== 'object') return '';
+          try {
+            return JSON.stringify([
+              obj.folders || [], obj.books || [], obj.bookmarks || {}, obj.notes || {},
+              obj.dailyStats || {}, obj.deletedBooks || {}, obj.deletedFolders || {},
+              obj.totalReadingSeconds || 0
+            ]);
+          } catch (e) {
+            return '';
+          }
+        }
+
         function syncAll() {
           if (!isConnected()) return Promise.resolve();
           setStatus('syncing');
+          var remoteData = null;
           return fetchRemoteMeta().then(function (fetched) {
             metaSha = fetched.sha || '';
             if (metaSha) safeSetLS('folio_gh_meta_sha', metaSha);
+            remoteData = fetched.data;
             if (fetched.data) {
               mergeRemotePayload(fetched.data);
               persistAllMeta();
@@ -3952,6 +3974,15 @@
             return discoverRepoBooks();
           }).then(function (discovered) {
             if (discovered) persistAllMeta();
+            // Hiçbir şey değişmediyse GitHub'a yeni commit atma
+            var localStr = comparableMeta(buildMetaPayload());
+            if (metaSha && remoteData && localStr && localStr === comparableMeta(remoteData)) {
+              dirty = false;
+              lastSyncAt = Date.now();
+              safeSetLS('folio_gh_last_sync', lastSyncAt);
+              setStatus('ok');
+              return null;
+            }
             return putMetaToGithub(true);
           }).then(function () {
             if (state.view === 'home') renderHome();
@@ -4012,6 +4043,9 @@
           pushFolder: function () { return scheduleMetaPush(); },
           deleteFolderRemote: function () { return scheduleMetaPush(); },
           pushBookMeta: function () { return scheduleMetaPush(); },
+          markDirty: function () { dirty = true; },
+          isDirty: function () { return dirty; },
+          flushIfDirty: function () { return dirty ? flushMetaPush() : Promise.resolve(); },
           deleteBookRemote: deleteBookRemote,
           pushDailyStat: function () { return scheduleMetaPush(); },
           uploadBookFile: uploadBookFile,
@@ -4077,6 +4111,8 @@
       // 8. ACTIVE READING TIME TRACKER
       // ---------------------------------------------------------------------
       var unsavedTicks = 0;
+      var cloudTicks = 0;
+      var CLOUD_PUSH_EVERY_SEC = 180;
       function markActivity() {
         state.lastActivityAt = Date.now();
       }
@@ -4097,12 +4133,19 @@
         state.totalReadingSeconds = (state.totalReadingSeconds || 0) + 1;
         state.dailyStats[tk] = (state.dailyStats[tk] || 0) + 1;
         unsavedTicks++;
+        cloudTicks++;
+        CloudSync.markDirty();
         updateTimeDisplays();
 
+        // Cihaza her 15 sn'de kaydet (ücretsiz, commit oluşturmaz)
         if (unsavedTicks >= 15) {
           unsavedTicks = 0;
           persistAllMeta();
-          if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+        }
+        // GitHub'a ancak her 3 dakikalık aktif okumada bir gönder
+        if (cloudTicks >= CLOUD_PUSH_EVERY_SEC) {
+          cloudTicks = 0;
+          if (CloudSync.isConnected()) CloudSync.flushIfDirty();
         }
       }, 1000);
 
@@ -5069,7 +5112,7 @@
               state.currentBook.lastRead = Date.now();
               state.currentBook.updatedAt = Date.now();
               persistAllMeta();
-              if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+              CloudSync.markDirty();
             }
 
             renderBookmarksPanel();
@@ -5229,7 +5272,7 @@
             state.currentBook.lastRead = Date.now();
             state.currentBook.updatedAt = Date.now();
             persistAllMeta();
-            if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+            CloudSync.markDirty();
           }
           renderBookmarksPanel();
           renderNotesPanel();
@@ -5434,7 +5477,7 @@
             book.totalPages = epub.spine.length;
             el.readerBookTitle.textContent = book.title;
             persistAllMeta();
-            if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+            CloudSync.markDirty();
             loadEpubOutline();
             renderEpubChapter(book.currentPage || 1, true);
           }).catch(function (err) {
@@ -5464,7 +5507,7 @@
                 if (cov) {
                   book.cover = cov;
                   persistAllMeta();
-                  if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+                  CloudSync.markDirty();
                 }
               });
             }
@@ -5583,7 +5626,7 @@
               state.bookmarks[state.currentBook.id] = list;
               state.currentBook.updatedAt = Date.now();
               persistAllMeta();
-              if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+              CloudSync.markDirty();
               renderBookmarksPanel();
             };
 
@@ -5607,7 +5650,7 @@
         state.bookmarks[bid].sort(function (a, b) { return a.page - b.page; });
         state.currentBook.updatedAt = Date.now();
         persistAllMeta();
-        if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+        CloudSync.markDirty();
         renderBookmarksPanel();
       }
 
@@ -5646,7 +5689,7 @@
               state.notes[state.currentBook.id] = list;
               state.currentBook.updatedAt = Date.now();
               persistAllMeta();
-              if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+              CloudSync.markDirty();
               renderNotesPanel();
             };
 
@@ -5878,8 +5921,10 @@
         if (state.currentBook) {
           state.currentBook.updatedAt = Date.now();
           persistAllMeta();
-          if (CloudSync.isConnected()) CloudSync.pushBookMeta();
         }
+        // Kitap kapanınca birikmiş değişiklikleri tek commit olarak gönder
+        if (CloudSync.isConnected()) CloudSync.flushIfDirty();
+        cloudTicks = 0;
         searchRunId++;
         cancelActivePdfRenders();
         clearCanvas(el.canvas1);
@@ -5910,7 +5955,7 @@
             state.bookmarks[bid] = list;
             state.currentBook.updatedAt = Date.now();
             persistAllMeta();
-            if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+            CloudSync.markDirty();
             renderBookmarksPanel();
             return;
           }
@@ -5932,7 +5977,7 @@
         state.notes[bid].sort(function (a, b) { return a.page - b.page; });
         state.currentBook.updatedAt = Date.now();
         persistAllMeta();
-        if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+        CloudSync.markDirty();
         el.noteInput.value = '';
         renderNotesPanel();
       }
@@ -6398,9 +6443,15 @@
 
       // Save when the app goes to background or closes
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden) persistAllMeta();
+        if (document.hidden) {
+          persistAllMeta();
+          if (CloudSync.isConnected()) CloudSync.flushIfDirty();
+        }
       }, false);
-      window.addEventListener('pagehide', function () { persistAllMeta(); }, false);
+      window.addEventListener('pagehide', function () {
+        persistAllMeta();
+        if (CloudSync.isConnected()) CloudSync.flushIfDirty();
+      }, false);
 
       // ---------------------------------------------------------------------
       // 17. STARTUP
