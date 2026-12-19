@@ -140,7 +140,6 @@
       flex-shrink: 0;
     }
 
-    /* Hidden file input */
     #fileInput {
       position: fixed;
       top: -9999px;
@@ -151,7 +150,7 @@
     }
 
     /* =====================================================================
-       BUTTONS & BADGES (Touch-friendly min 40px targets)
+       BUTTONS & BADGES
        ===================================================================== */
     .btn {
       display: inline-flex;
@@ -283,7 +282,7 @@
     }
 
     /* =====================================================================
-       ERROR / NOTICE BANNER (HIDDEN BY DEFAULT)
+       ERROR / NOTICE BANNER
        ===================================================================== */
     #errorBanner {
       display: none;
@@ -324,7 +323,7 @@
     }
 
     /* =====================================================================
-       SHARED HEADER (HOME & FOLDER VIEWS)
+       SHARED HEADER & SHELL
        ===================================================================== */
     #appShell {
       display: block;
@@ -423,7 +422,7 @@
     }
 
     /* =====================================================================
-       VIEW 1: ANA SAYFA (#homeView — VISIBLE BY DEFAULT)
+       VIEW 1: ANA SAYFA (#homeView)
        ===================================================================== */
     #homeView {
       display: block;
@@ -488,7 +487,7 @@
       margin: 0;
     }
 
-    /* Continue Reading Pinned Card */
+    /* Continue Reading Card */
     #continueSection {
       display: none;
       margin-bottom: 26px;
@@ -585,7 +584,7 @@
       width: 0%;
     }
 
-    /* Vertically Stacked Folder Rows */
+    /* Stacked Folder Rows */
     .folder-stack {
       display: block;
       width: 100%;
@@ -618,7 +617,7 @@
       align-items: center;
       min-width: 0;
       flex: 1;
-      margin-right: 12px;
+      margin-right: 10px;
     }
 
     .folder-row-icon {
@@ -673,9 +672,9 @@
     }
 
     .folder-menu-btn {
-      width: 32px;
-      height: 32px;
-      min-height: 32px;
+      width: 34px;
+      height: 34px;
+      min-height: 34px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
@@ -696,7 +695,7 @@
       top: 100%;
       right: 0;
       margin-top: 4px;
-      min-width: 162px;
+      min-width: 168px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -713,7 +712,7 @@
       display: flex;
       align-items: center;
       width: 100%;
-      min-height: 36px;
+      min-height: 38px;
       padding: 0 10px;
       border-radius: 7px;
       font-size: 13px;
@@ -734,11 +733,6 @@
     .folder-chevron {
       color: var(--text-muted);
       margin-left: 2px;
-    }
-
-    .folder-chevron {
-      color: var(--text-muted);
-      margin-left: 4px;
     }
 
     .folder-empty-hint {
@@ -776,7 +770,7 @@
     }
 
     /* =====================================================================
-       VIEW 2: KLASÖR İÇERİĞİ (#folderView — HIDDEN BY DEFAULT)
+       VIEW 2: KLASÖR İÇERİĞİ (#folderView)
        ===================================================================== */
     #folderView {
       display: none;
@@ -986,7 +980,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Drag overlay */
+    /* Drag & Cloud Overlays */
     #dragOverlay {
       display: none;
       position: fixed;
@@ -1011,7 +1005,6 @@
       box-shadow: var(--shadow-lg);
     }
 
-    /* Cloud Progress Overlay (Upload / Download) */
     #cloudProgressOverlay {
       display: none;
       position: fixed;
@@ -1050,7 +1043,7 @@
     }
 
     /* =====================================================================
-       VIEW 3: READER VIEW (#readerView — HIDDEN BY DEFAULT)
+       VIEW 3: READER VIEW (#readerView)
        ===================================================================== */
     #readerView {
       display: none;
@@ -1499,7 +1492,7 @@
     }
 
     /* =====================================================================
-       MODALS (ALL HIDDEN BY DEFAULT)
+       MODALS
        ===================================================================== */
     .modal-backdrop {
       display: none;
@@ -1606,20 +1599,6 @@
       border-top: 1px solid var(--border);
     }
 
-    .sql-textarea {
-      width: 100%;
-      height: 150px;
-      font-family: Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      line-height: 1.4;
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-app);
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
     .move-folder-list {
       max-height: 220px;
       overflow-y: auto;
@@ -1650,7 +1629,7 @@
     }
 
     /* =====================================================================
-       RESPONSIVE BREAKPOINTS (iPad mini 2 & Mobile)
+       RESPONSIVE BREAKPOINTS
        ===================================================================== */
     @media (max-width: 760px) {
       .book-col { width: 50%; }
@@ -1671,7 +1650,6 @@
     @media (max-width: 480px) {
       .book-col { width: 100%; }
       .theme-btn { padding: 0 8px; font-size: 12px; }
-      .folder-row-right .btn { padding: 0 8px; font-size: 12px; }
     }
   </style>
 </head>
@@ -1750,10 +1728,9 @@
 
     <main class="shell-main">
       <!-- ===============================================================
-           VIEW 1: ANA SAYFA (DEFAULT SCREEN)
+           VIEW 1: ANA SAYFA
            =============================================================== -->
       <div id="homeView">
-        <!-- Reading Time Summary Bar -->
         <section class="stats-bar">
           <div class="stats-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1863,7 +1840,7 @@
       </div>
 
       <!-- ===============================================================
-           VIEW 2: KLASÖR İÇERİĞİ (HIDDEN BY DEFAULT)
+           VIEW 2: KLASÖR İÇERİĞİ
            =============================================================== -->
       <div id="folderView">
         <div class="folder-view-top">
@@ -1917,7 +1894,7 @@
   </div>
 
   <!-- ===================================================================
-       VIEW 3: READER VIEW (PDF & EPUB — HIDDEN BY DEFAULT)
+       VIEW 3: READER VIEW (PDF & EPUB)
        =================================================================== -->
   <div id="readerView">
     <button type="button" class="btn btn-sm" id="exitZenBtn">Odak Modundan Çık</button>
@@ -2107,7 +2084,7 @@
   </div>
 
   <!-- ===================================================================
-       MODALS (ALL HIDDEN BY DEFAULT)
+       MODALS
        =================================================================== -->
   <!-- GitHub Private Repo Cloud Sync Modal -->
   <div class="modal-backdrop" id="cloudModal">
@@ -2117,7 +2094,6 @@
 
       <div id="cloudMsgBox" class="cloud-msg"></div>
 
-      <!-- Disconnected Form -->
       <div id="cloudDisconnectedView">
         <div class="field-group">
           <label class="field-label" for="cloudOwnerInput">GitHub Kullanıcı Adı</label>
@@ -2125,7 +2101,7 @@
         </div>
         <div class="field-group">
           <label class="field-label" for="cloudRepoInput">Özel (Private) Repo Adı</label>
-          <input type="text" class="input-field" id="cloudRepoInput" placeholder="folio-data" autocapitalize="none" autocorrect="off" />
+          <input type="text" class="input-field" id="cloudRepoInput" placeholder="Folio-data" autocapitalize="none" autocorrect="off" />
         </div>
         <div class="field-group">
           <label class="field-label" for="cloudTokenInput">GitHub Personal Access Token</label>
@@ -2141,15 +2117,14 @@
         </div>
         <div class="sql-box" id="cloudGuideBox">
           <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
-            <strong>1. Gizli Repo Aç:</strong> GitHub'da yeni bir <strong>Private</strong> repo oluştur (ör. <code>folio-data</code>) ve <em>Add a README file</em> seçeneğini işaretle.<br />
+            <strong>1. Gizli Repo Aç:</strong> GitHub'da yeni bir <strong>Private</strong> repo oluştur (ör. <code>Folio-data</code>) ve <em>Add a README file</em> seçeneğini işaretle.<br />
             <strong>2. Token Oluştur:</strong> GitHub &rarr; <em>Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Fine-grained tokens &rarr; Generate new token</em>.<br />
-            <strong>3. Yetki Ver:</strong> <em>Repository access</em> kısmında <em>Only select repositories</em> seçip <code>folio-data</code> reponu işaretle. Altında <em>Repository permissions &rarr; Contents</em> yetkisini <strong>Read and write</strong> yap ve token'ı oluştur.<br />
-            <strong>4. Bağlan:</strong> Token'ı yukarıya yapıştır. Token yalnızca cihazında saklanır; uygulamayı GitHub Pages üzerinden ne kadar güncellersen güncelle kitapların kaybolmaz.
+            <strong>3. Yetki Ver:</strong> <em>Repository access</em> kısmında <em>Only select repositories</em> seçip <code>Folio-data</code> reponu işaretle. <em>Repository permissions &rarr; Contents</em> yetkisini <strong>Read and write</strong> yap.<br />
+            <strong>4. Toplu Kitap Yükleme:</strong> PDF/EPUB kitaplarını klasörlerinle birlikte doğrudan <code>Folio-data</code> reposunun ana dizinine atıp <strong>Şimdi Senkronize Et</strong> dediğinde Folio klasörlerini ve kitaplarını otomatik tanır.
           </div>
         </div>
       </div>
 
-      <!-- Connected View -->
       <div id="cloudConnectedView" style="display:none;">
         <div class="cloud-status-card">
           <div class="cloud-status-email" id="cloudConnectedRepo">-</div>
@@ -2225,25 +2200,313 @@
   </div>
 
   <!-- ===================================================================
-       STRICT ES5 APPLICATION SCRIPT (ZERO MODERN SYNTAX)
+       STRICT ES5 APPLICATION SCRIPT (SAFARI 12 / iOS 12.5.8 + ANDROID)
        =================================================================== -->
   <script>
     (function () {
       'use strict';
 
       // =====================================================================
-      // GITHUB PAGES İÇİN İSTEĞE BAĞLI SABİT GITHUB DEPO AYARLARI
-      // Buraya kullanıcı adı ve gizli repo adını yazabilirsin (token'ı asla koda yazma!).
+      // GITHUB PAGES İÇİN İSTEĞE BAĞLI SABİT DEPO AYARLARI
+      // Token'ı asla bu koda yazma; sadece cihazından giriş yaparken gir.
       // =====================================================================
       var FOLIO_CLOUD_CONFIG = {
-        owner: '',  // GitHub kullanıcı adın (örn: 'ahmet')
-        repo: '',   // Gizli veri reponun adı (örn: 'folio-data')
-        branch: ''  // Boş bırakırsan otomatik algılanır (örn: 'main')
+        owner: '',
+        repo: '',
+        branch: ''
       };
 
       // ---------------------------------------------------------------------
       // 1. INLINE ES5 POLYFILLS (iOS 12.5.8 / Safari 12)
-// ... existing code ... -->
+      // ---------------------------------------------------------------------
+      if (typeof window.globalThis === 'undefined') {
+        window.globalThis = window;
+      }
+      if (typeof Promise !== 'undefined' && !Promise.allSettled) {
+        Promise.allSettled = function (promises) {
+          var arr = Array.prototype.slice.call(promises || []);
+          return Promise.all(arr.map(function (p) {
+            return Promise.resolve(p).then(
+              function (val) { return { status: 'fulfilled', value: val }; },
+              function (err) { return { status: 'rejected', reason: err }; }
+            );
+          }));
+        };
+      }
+      if (!Object.fromEntries) {
+        Object.fromEntries = function (entries) {
+          var obj = {};
+          if (!entries) return obj;
+          for (var i = 0; i < entries.length; i++) {
+            var pair = entries[i];
+            if (pair && pair.length >= 2) obj[pair[0]] = pair[1];
+          }
+          return obj;
+        };
+      }
+      if (!Array.prototype.flat) {
+        Array.prototype.flat = function (depth) {
+          var d = depth === undefined ? 1 : Number(depth);
+          var out = [];
+          (function flatten(list, lvl) {
+            for (var i = 0; i < list.length; i++) {
+              if (Array.isArray(list[i]) && lvl > 0) flatten(list[i], lvl - 1);
+              else out.push(list[i]);
+            }
+          })(this, d);
+          return out;
+        };
+      }
+
+      // ---------------------------------------------------------------------
+      // 2. SAFE STORAGE (localStorage + IndexedDB + Memory Fallback)
+      // ---------------------------------------------------------------------
+      var memLS = {};
+      var memFiles = {};
+      var idb = null;
+      var cachedLocalIds = {};
+
+      function safeGetLS(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return memLS.hasOwnProperty(key) ? memLS[key] : fallback;
+        }
+      }
+
+      function safeSetLS(key, val) {
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch (e) {
+          memLS[key] = String(val);
+        }
+      }
+
+      function safeRemoveLS(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          delete memLS[key];
+        }
+      }
+
+      function safeGetJSON(key, fallback) {
+        try {
+          var raw = safeGetLS(key, '');
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetJSON(key, obj) {
+        try {
+          safeSetLS(key, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      function isBookCachedLocally(bookId) {
+        return !!(memFiles[bookId] || cachedLocalIds[bookId]);
+      }
+
+      function initIDB(done) {
+        try {
+          if (!window.indexedDB) {
+            if (done) done();
+            return;
+          }
+          var req = window.indexedDB.open('FolioReaderDB_v2', 1);
+          req.onupgradeneeded = function (ev) {
+            var db = ev.target.result;
+            if (!db.objectStoreNames.contains('files')) {
+              db.createObjectStore('files', { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = function (ev) {
+            idb = ev.target.result;
+            try {
+              var tx = idb.transaction(['files'], 'readonly');
+              var store = tx.objectStore('files');
+              if (store.getAllKeys) {
+                var kr = store.getAllKeys();
+                kr.onsuccess = function () {
+                  var keys = kr.result || [];
+                  for (var i = 0; i < keys.length; i++) cachedLocalIds[keys[i]] = true;
+                  if (done) done();
+                };
+                kr.onerror = function () { if (done) done(); };
+              } else {
+                var cr = store.openCursor();
+                cr.onsuccess = function (e2) {
+                  var cursor = e2.target.result;
+                  if (cursor) {
+                    cachedLocalIds[cursor.key] = true;
+                    cursor.continue();
+                  } else if (done) {
+                    done();
+                  }
+                };
+                cr.onerror = function () { if (done) done(); };
+              }
+            } catch (e3) {
+              if (done) done();
+            }
+          };
+          req.onerror = function () {
+            if (done) done();
+          };
+        } catch (e) {
+          if (done) done();
+        }
+      }
+
+      function dbSaveFile(bookId, arrayBuffer, cb) {
+        memFiles[bookId] = arrayBuffer;
+        cachedLocalIds[bookId] = true;
+        if (!idb) {
+          if (cb) cb(true);
+          return;
+        }
+        try {
+          var tx = idb.transaction(['files'], 'readwrite');
+          tx.objectStore('files').put({ id: bookId, data: arrayBuffer });
+          tx.oncomplete = function () { if (cb) cb(true); };
+          tx.onerror = function () { if (cb) cb(false); };
+        } catch (e) {
+          if (cb) cb(false);
+        }
+      }
+
+      function dbGetFile(bookId, cb) {
+        if (memFiles[bookId]) {
+          cb(memFiles[bookId]);
+          return;
+        }
+        if (!idb) {
+          cb(null);
+          return;
+        }
+        try {
+          var tx = idb.transaction(['files'], 'readonly');
+          var req = tx.objectStore('files').get(bookId);
+          req.onsuccess = function () {
+            if (req.result && req.result.data) {
+              cachedLocalIds[bookId] = true;
+              cb(req.result.data);
+            } else {
+              cb(null);
+            }
+          };
+          req.onerror = function () { cb(null); };
+        } catch (e) {
+          cb(null);
+        }
+      }
+
+      function dbDeleteFile(bookId) {
+        delete memFiles[bookId];
+        delete cachedLocalIds[bookId];
+        if (!idb) return;
+        try {
+          var tx = idb.transaction(['files'], 'readwrite');
+          tx.objectStore('files').delete(bookId);
+        } catch (e) {}
+      }
+
+      function generateAppleTouchIcon() {
+        try {
+          var c = document.createElement('canvas');
+          c.width = 180;
+          c.height = 180;
+          var ctx = c.getContext('2d');
+          if (!ctx) return;
+          ctx.fillStyle = '#B85A3A';
+          ctx.fillRect(0, 0, 180, 180);
+          ctx.strokeStyle = '#FCF7EF';
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(42, 54);
+          ctx.lineTo(74, 54);
+          ctx.quadraticCurveTo(90, 54, 90, 72);
+          ctx.lineTo(90, 130);
+          ctx.quadraticCurveTo(90, 118, 72, 118);
+          ctx.lineTo(42, 118);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(138, 54);
+          ctx.lineTo(106, 54);
+          ctx.quadraticCurveTo(90, 54, 90, 72);
+          ctx.lineTo(90, 130);
+          ctx.quadraticCurveTo(90, 118, 108, 118);
+          ctx.lineTo(138, 118);
+          ctx.closePath();
+          ctx.stroke();
+          var link = document.getElementById('appleTouchIcon');
+          if (link) link.href = c.toDataURL('image/png');
+        } catch (e) {}
+      }
+
+      // ---------------------------------------------------------------------
+      // 3. STATE & DOM REFERENCES
+      // ---------------------------------------------------------------------
+      var initialBooks = safeGetJSON('folio_v2_books', []);
+      var initialTotalSec = parseInt(safeGetLS('folio_v2_total_sec', '0'), 10) || 0;
+      (function () {
+        var sum = 0;
+        for (var i = 0; i < initialBooks.length; i++) {
+          sum += (initialBooks[i].readingSeconds || 0);
+        }
+        if (sum > initialTotalSec) initialTotalSec = sum;
+      })();
+
+      var state = {
+        view: 'home', // home | folder | reader
+        returnView: 'home',
+        activeFolderId: '__all__',
+        theme: safeGetLS('folio_v2_theme', 'light'),
+        darkInvert: safeGetLS('folio_v2_dark_invert', 'true') !== 'false',
+        layout: safeGetLS('folio_v2_layout', 'single'),
+        coverPage: safeGetLS('folio_v2_cover', 'true') !== 'false',
+        zoomMode: 'fitWidth', // fitWidth | fitPage | custom
+        zoomScale: 1.0,
+        epubFontPct: parseInt(safeGetLS('folio_v2_epub_font', '100'), 10) || 100,
+        epubFontFamily: safeGetLS('folio_v2_epub_ff', 'serif'),
+        sidebarOpen: false,
+        sidebarTab: 'outline',
+        zenMode: false,
+
+        books: initialBooks,
+        folders: safeGetJSON('folio_v2_folders', []),
+        bookmarks: safeGetJSON('folio_v2_bookmarks', {}),
+        notes: safeGetJSON('folio_v2_notes', {}),
+        dailyStats: safeGetJSON('folio_v2_daily', {}),
+        deletedBooks: safeGetJSON('folio_v2_del_books', {}),
+        deletedFolders: safeGetJSON('folio_v2_del_folders', {}),
+        totalReadingSeconds: initialTotalSec,
+
+        // Active reader session
+        currentBook: null,
+        pdfDoc: null,
+        epubData: null,
+        currentPage: 1,
+        totalPages: 1,
+        renderTasks: [],
+        renderId: 0,
+        lastActivityAt: Date.now(),
+        pendingSearchTerm: '',
+        pendingPasswordCb: null,
+        folderModalMode: 'create',
+        folderModalTargetId: null,
+        moveModalBookId: null,
+        confirmCallback: null
+      };
+
       function persistAllMeta() {
         safeSetJSON('folio_v2_books', state.books);
         safeSetJSON('folio_v2_folders', state.folders);
@@ -2255,18 +2518,125 @@
         safeSetLS('folio_v2_total_sec', state.totalReadingSeconds);
       }
 
-      // Generate terracotta-and-cream iOS Home Screen icon
-// ... existing code ... -->
-        books: initialBooks,
-        folders: safeGetJSON('folio_v2_folders', []),
-        bookmarks: safeGetJSON('folio_v2_bookmarks', {}),
-        notes: safeGetJSON('folio_v2_notes', {}),
-        dailyStats: safeGetJSON('folio_v2_daily', {}),
-        deletedBooks: safeGetJSON('folio_v2_del_books', {}),
-        deletedFolders: safeGetJSON('folio_v2_del_folders', {}),
-        totalReadingSeconds: initialTotalSec,
-        // Active reader session
-// ... existing code ... -->
+      var el = {
+        fileInput: document.getElementById('fileInput'),
+        dragOverlay: document.getElementById('dragOverlay'),
+        cloudProgressOverlay: document.getElementById('cloudProgressOverlay'),
+        cloudProgressTitle: document.getElementById('cloudProgressTitle'),
+        cloudProgressSub: document.getElementById('cloudProgressSub'),
+        cloudProgressBar: document.getElementById('cloudProgressBar'),
+
+        appShell: document.getElementById('appShell'),
+        homeView: document.getElementById('homeView'),
+        folderView: document.getElementById('folderView'),
+        readerView: document.getElementById('readerView'),
+
+        headerTodayPill: document.getElementById('headerTodayPill'),
+        cloudStatusBtn: document.getElementById('cloudStatusBtn'),
+        errorBanner: document.getElementById('errorBanner'),
+        errorBannerTitle: document.getElementById('errorBannerTitle'),
+        errorBannerMsg: document.getElementById('errorBannerMsg'),
+        closeErrorBtn: document.getElementById('closeErrorBtn'),
+
+        totalTimeText: document.getElementById('totalTimeText'),
+        totalTimeDec: document.getElementById('totalTimeDec'),
+        todayTimeText: document.getElementById('todayTimeText'),
+
+        continueSection: document.getElementById('continueSection'),
+        continueCover: document.getElementById('continueCover'),
+        continueTitle: document.getElementById('continueTitle'),
+        continueFormat: document.getElementById('continueFormat'),
+        continueAuthor: document.getElementById('continueAuthor'),
+        continueFolder: document.getElementById('continueFolder'),
+        continueStorageBadge: document.getElementById('continueStorageBadge'),
+        continueProgressText: document.getElementById('continueProgressText'),
+        continueReadTime: document.getElementById('continueReadTime'),
+        continueTimeAgo: document.getElementById('continueTimeAgo'),
+        continueProgressBar: document.getElementById('continueProgressBar'),
+        continueResumeBtn: document.getElementById('continueResumeBtn'),
+
+        homeNewFolderBtn: document.getElementById('homeNewFolderBtn'),
+        customFoldersStack: document.getElementById('customFoldersStack'),
+        unfiledFolderRow: document.getElementById('unfiledFolderRow'),
+        unfiledFolderMeta: document.getElementById('unfiledFolderMeta'),
+        allBooksFolderRow: document.getElementById('allBooksFolderRow'),
+        allBooksFolderMeta: document.getElementById('allBooksFolderMeta'),
+
+        backHomeBtn: document.getElementById('backHomeBtn'),
+        folderViewTitle: document.getElementById('folderViewTitle'),
+        folderViewSub: document.getElementById('folderViewSub'),
+        folderHeaderMenuWrap: document.getElementById('folderHeaderMenuWrap'),
+        folderHeaderMenuBtn: document.getElementById('folderHeaderMenuBtn'),
+        folderHeaderDropdown: document.getElementById('folderHeaderDropdown'),
+        folderRenameBtn: document.getElementById('folderRenameBtn'),
+        folderDeleteBtn: document.getElementById('folderDeleteBtn'),
+        emptyFolderCard: document.getElementById('emptyFolderCard'),
+        bookGrid: document.getElementById('bookGrid'),
+
+        // Reader
+        exitZenBtn: document.getElementById('exitZenBtn'),
+        renderBadge: document.getElementById('renderBadge'),
+        backFromReaderBtn: document.getElementById('backFromReaderBtn'),
+        toggleSidebarBtn: document.getElementById('toggleSidebarBtn'),
+        readerBookTitle: document.getElementById('readerBookTitle'),
+        quickBookmarkBtn: document.getElementById('quickBookmarkBtn'),
+        viewSettingsBtn: document.getElementById('viewSettingsBtn'),
+        zenModeBtn: document.getElementById('zenModeBtn'),
+
+        settingsPopover: document.getElementById('settingsPopover'),
+        pdfInvertRow: document.getElementById('pdfInvertRow'),
+        darkInvertCheck: document.getElementById('darkInvertCheck'),
+        pdfSettingsGroup: document.getElementById('pdfSettingsGroup'),
+        epubSettingsGroup: document.getElementById('epubSettingsGroup'),
+        layoutSingleBtn: document.getElementById('layoutSingleBtn'),
+        layoutSpreadBtn: document.getElementById('layoutSpreadBtn'),
+        coverPageCheck: document.getElementById('coverPageCheck'),
+        zoomOutBtn: document.getElementById('zoomOutBtn'),
+        zoomInBtn: document.getElementById('zoomInBtn'),
+        zoomLabel: document.getElementById('zoomLabel'),
+        fitWidthBtn: document.getElementById('fitWidthBtn'),
+        fitPageBtn: document.getElementById('fitPageBtn'),
+        epubFontDecBtn: document.getElementById('epubFontDecBtn'),
+        epubFontIncBtn: document.getElementById('epubFontIncBtn'),
+        epubFontLabel: document.getElementById('epubFontLabel'),
+        epubSerifBtn: document.getElementById('epubSerifBtn'),
+        epubSansBtn: document.getElementById('epubSansBtn'),
+
+        sidebar: document.getElementById('sidebar'),
+        panelOutline: document.getElementById('panelOutline'),
+        panelBookmarks: document.getElementById('panelBookmarks'),
+        panelNotes: document.getElementById('panelNotes'),
+        panelSearch: document.getElementById('panelSearch'),
+        bookmarkLabelInput: document.getElementById('bookmarkLabelInput'),
+        saveBookmarkBtn: document.getElementById('saveBookmarkBtn'),
+        bookmarksList: document.getElementById('bookmarksList'),
+        noteInput: document.getElementById('noteInput'),
+        filterCurrentNotesCheck: document.getElementById('filterCurrentNotesCheck'),
+        exportNotesBtn: document.getElementById('exportNotesBtn'),
+        addNoteBtn: document.getElementById('addNoteBtn'),
+        notesList: document.getElementById('notesList'),
+        searchInput: document.getElementById('searchInput'),
+        searchBtn: document.getElementById('searchBtn'),
+        searchStatus: document.getElementById('searchStatus'),
+        searchResults: document.getElementById('searchResults'),
+
+        readerStage: document.getElementById('readerStage'),
+        slot1: document.getElementById('slot1'),
+        slot2: document.getElementById('slot2'),
+        canvas1: document.getElementById('canvas1'),
+        canvas2: document.getElementById('canvas2'),
+        epubContainer: document.getElementById('epubContainer'),
+        epubArticle: document.getElementById('epubArticle'),
+        epubPrevChapBtn: document.getElementById('epubPrevChapBtn'),
+        epubNextChapBtn: document.getElementById('epubNextChapBtn'),
+
+        prevPageBtn: document.getElementById('prevPageBtn'),
+        nextPageBtn: document.getElementById('nextPageBtn'),
+        pageJumpInput: document.getElementById('pageJumpInput'),
+        pageTotalLabel: document.getElementById('pageTotalLabel'),
+        pageScrubber: document.getElementById('pageScrubber'),
+        readerTimePill: document.getElementById('readerTimePill'),
+
         // Cloud Modal
         cloudModal: document.getElementById('cloudModal'),
         cloudMsgBox: document.getElementById('cloudMsgBox'),
@@ -2285,12 +2655,610 @@
         cloudUploadLocalBtn: document.getElementById('cloudUploadLocalBtn'),
         cloudSignOutBtn: document.getElementById('cloudSignOutBtn'),
         closeCloudModalBtn: document.getElementById('closeCloudModalBtn'),
+
         // Other Modals
-// ... existing code ... -->
+        folderModal: document.getElementById('folderModal'),
+        folderModalTitle: document.getElementById('folderModalTitle'),
+        folderModalDesc: document.getElementById('folderModalDesc'),
+        folderNameInput: document.getElementById('folderNameInput'),
+        cancelFolderModalBtn: document.getElementById('cancelFolderModalBtn'),
+        saveFolderModalBtn: document.getElementById('saveFolderModalBtn'),
+
+        moveModal: document.getElementById('moveModal'),
+        moveModalBookTitle: document.getElementById('moveModalBookTitle'),
+        moveFolderList: document.getElementById('moveFolderList'),
+        quickNewFolderInput: document.getElementById('quickNewFolderInput'),
+        quickCreateMoveBtn: document.getElementById('quickCreateMoveBtn'),
+        closeMoveModalBtn: document.getElementById('closeMoveModalBtn'),
+
+        confirmModal: document.getElementById('confirmModal'),
+        confirmModalTitle: document.getElementById('confirmModalTitle'),
+        confirmModalDesc: document.getElementById('confirmModalDesc'),
+        cancelConfirmBtn: document.getElementById('cancelConfirmBtn'),
+        okConfirmBtn: document.getElementById('okConfirmBtn'),
+
+        passwordModal: document.getElementById('passwordModal'),
+        passwordModalDesc: document.getElementById('passwordModalDesc'),
+        pdfPasswordInput: document.getElementById('pdfPasswordInput'),
+        cancelPasswordBtn: document.getElementById('cancelPasswordBtn'),
+        submitPasswordBtn: document.getElementById('submitPasswordBtn')
+      };
+
+      // ---------------------------------------------------------------------
+      // 4. GENERAL HELPERS (Time, Formatting, Notices, Themes)
+      // ---------------------------------------------------------------------
+      function todayKey() {
+        var d = new Date();
+        var y = d.getFullYear();
+        var m = d.getMonth() + 1;
+        var day = d.getDate();
+        return y + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+      }
+
+      function formatDuration(sec) {
+        var totalMin = Math.floor((sec || 0) / 60);
+        var h = Math.floor(totalMin / 60);
+        var m = totalMin % 60;
+        return h + ' sa ' + m + ' dk';
+      }
+
+      function formatDecimalHours(sec) {
+        var h = (sec || 0) / 3600;
+        return '(' + h.toFixed(1).replace('.', ',') + ' saat)';
+      }
+
+      function formatRelativeTime(ts) {
+        if (!ts) return 'Henüz okunmadı';
+        var diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diff < 60) return 'Az önce';
+        if (diff < 3600) return Math.floor(diff / 60) + ' dk önce';
+        if (diff < 86400) return Math.floor(diff / 3600) + ' saat önce';
+        return Math.floor(diff / 86400) + ' gün önce';
+      }
+
+      function getFolderName(folderId) {
+        if (!folderId) return 'Klasörsüz';
+        for (var i = 0; i < state.folders.length; i++) {
+          if (state.folders[i].id === folderId) return state.folders[i].name;
+        }
+        return 'Klasörsüz';
+      }
+
+      function getBookById(bookId) {
+        for (var i = 0; i < state.books.length; i++) {
+          if (state.books[i].id === bookId) return state.books[i];
+        }
+        return null;
+      }
+
+      function showError(title, msg, isOk) {
+        el.errorBannerTitle.textContent = title || (isOk ? 'Bilgi' : 'Hata');
+        el.errorBannerMsg.textContent = msg || '';
+        if (isOk) el.errorBanner.classList.add('notice-ok');
+        else el.errorBanner.classList.remove('notice-ok');
+        el.errorBanner.style.display = 'block';
+      }
+
+      function hideError() {
+        el.errorBanner.style.display = 'none';
+      }
+
+      function showCloudProgress(title, sub, pct) {
+        el.cloudProgressTitle.textContent = title || 'İşleniyor...';
+        el.cloudProgressSub.textContent = sub || '';
+        el.cloudProgressBar.style.width = Math.max(0, Math.min(100, pct || 0)) + '%';
+        el.cloudProgressOverlay.style.display = 'flex';
+      }
+
+      function hideCloudProgress() {
+        el.cloudProgressOverlay.style.display = 'none';
+      }
+
+      function setRenderBadge(text) {
+        if (!text) {
+          el.renderBadge.style.display = 'none';
+        } else {
+          el.renderBadge.textContent = text;
+          el.renderBadge.style.display = 'block';
+        }
+      }
+
+      function applyTheme(themeName) {
+        var t = (themeName === 'sepia' || themeName === 'dark') ? themeName : 'light';
+        state.theme = t;
+        safeSetLS('folio_v2_theme', t);
+        document.documentElement.setAttribute('data-theme', t);
+        var btns = document.querySelectorAll('[data-set-theme]');
+        for (var i = 0; i < btns.length; i++) {
+          if (btns[i].getAttribute('data-set-theme') === t) btns[i].classList.add('active');
+          else btns[i].classList.remove('active');
+        }
+      }
+
+      function applyDarkInvert(flag) {
+        state.darkInvert = !!flag;
+        safeSetLS('folio_v2_dark_invert', state.darkInvert ? 'true' : 'false');
+        document.documentElement.setAttribute('data-dark-invert', state.darkInvert ? 'true' : 'false');
+        el.darkInvertCheck.checked = state.darkInvert;
+      }
+
+      function applyEpubTypography() {
+        var basePx = Math.round(18 * (state.epubFontPct / 100));
+        el.epubArticle.style.fontSize = basePx + 'px';
+        el.epubFontLabel.textContent = state.epubFontPct + '%';
+        if (state.epubFontFamily === 'sans') {
+          el.epubArticle.classList.remove('font-serif');
+          el.epubArticle.classList.add('font-sans');
+          el.epubSansBtn.classList.add('active');
+          el.epubSerifBtn.classList.remove('active');
+        } else {
+          el.epubArticle.classList.remove('font-sans');
+          el.epubArticle.classList.add('font-serif');
+          el.epubSerifBtn.classList.add('active');
+          el.epubSansBtn.classList.remove('active');
+        }
+      }
+
+      function closeAllFolderDropdowns() {
+        var openMenus = document.querySelectorAll('.folder-dropdown.open');
+        for (var i = 0; i < openMenus.length; i++) {
+          openMenus[i].classList.remove('open');
+        }
+      }
+
+      function updateTimeDisplays() {
+        var tk = todayKey();
+        var todaySec = state.dailyStats[tk] || 0;
+        var totalSec = state.totalReadingSeconds || 0;
+        el.headerTodayPill.textContent = 'Bugün: ' + formatDuration(todaySec);
+        el.todayTimeText.textContent = formatDuration(todaySec);
+        el.totalTimeText.textContent = formatDuration(totalSec);
+        el.totalTimeDec.textContent = formatDecimalHours(totalSec);
+
+        if (state.currentBook) {
+          el.readerTimePill.textContent = 'Bu kitap: ' + formatDuration(state.currentBook.readingSeconds || 0) + ' \u2022 Toplam: ' + formatDuration(totalSec);
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // 5. PURE ES5 BUILT-IN ZIP + RFC 1951 RAW DEFLATE + UTF-8 DECODER
+      //    (Guarantees EPUB opening works on iOS 12, Android, and Offline)
+      // ---------------------------------------------------------------------
+      function decodeUtf8Bytes(bytes) {
+        if (typeof TextDecoder !== 'undefined') {
+          try {
+            return new TextDecoder('utf-8').decode(bytes);
+          } catch (e) {}
+        }
+        var out = [];
+        var i = 0;
+        var len = bytes.length;
+        while (i < len) {
+          var c = bytes[i++];
+          if (c < 128) {
+            out.push(String.fromCharCode(c));
+          } else if (c >= 192 && c < 224 && i < len) {
+            var c2 = bytes[i++];
+            out.push(String.fromCharCode(((c & 31) << 6) | (c2 & 63)));
+          } else if (c >= 224 && c < 240 && i + 1 < len) {
+            var c3a = bytes[i++];
+            var c3b = bytes[i++];
+            out.push(String.fromCharCode(((c & 15) << 12) | ((c3a & 63) << 6) | (c3b & 63)));
+          } else if (c >= 240 && i + 2 < len) {
+            var c4a = bytes[i++];
+            var c4b = bytes[i++];
+            var c4c = bytes[i++];
+            var cp = (((c & 7) << 18) | ((c4a & 63) << 12) | ((c4b & 63) << 6) | (c4c & 63)) - 0x10000;
+            out.push(String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 1023)));
+          }
+        }
+        return out.join('');
+      }
+
+      function uint8ToBase64(bytes) {
+        var chunks = [];
+        var chunkSize = 0x8000;
+        for (var i = 0; i < bytes.length; i += chunkSize) {
+          var sub = bytes.subarray(i, Math.min(i + chunkSize, bytes.length));
+          var str = '';
+          for (var j = 0; j < sub.length; j++) str += String.fromCharCode(sub[j]);
+          chunks.push(str);
+        }
+        return window.btoa(chunks.join(''));
+      }
+
+      // Minimal RFC 1951 raw deflate (inflate) in pure ES5
+      var TinyInflate = (function () {
+        var LENS = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+        var LEXT = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+        var DISTS = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+        var DEXT = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+        var CLORDER = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+
+        function buildTree(lengths) {
+          var maxBits = 0;
+          var i;
+          for (i = 0; i < lengths.length; i++) {
+            if (lengths[i] > maxBits) maxBits = lengths[i];
+          }
+          var blCount = new Int32Array(maxBits + 1);
+          for (i = 0; i < lengths.length; i++) {
+            if (lengths[i] > 0) blCount[lengths[i]]++;
+          }
+          var nextCode = new Int32Array(maxBits + 1);
+          var code = 0;
+          for (var bits = 1; bits <= maxBits; bits++) {
+            code = (code + blCount[bits - 1]) << 1;
+            nextCode[bits] = code;
+          }
+          var table = {};
+          for (i = 0; i < lengths.length; i++) {
+            var len = lengths[i];
+            if (len > 0) {
+              table[(len << 16) | nextCode[len]] = i;
+              nextCode[len]++;
+            }
+          }
+          return { table: table, maxBits: maxBits };
+        }
+
+        var fixedLitTree = (function () {
+          var l = [];
+          var i;
+          for (i = 0; i <= 143; i++) l[i] = 8;
+          for (i = 144; i <= 255; i++) l[i] = 9;
+          for (i = 256; i <= 279; i++) l[i] = 7;
+          for (i = 280; i <= 287; i++) l[i] = 8;
+          return buildTree(l);
+        })();
+
+        var fixedDistTree = (function () {
+          var d = [];
+          for (var i = 0; i < 32; i++) d[i] = 5;
+          return buildTree(d);
+        })();
+
+        function inflateRaw(input, expectedSize) {
+          var pos = 0;
+          var bitBuf = 0;
+          var bitCnt = 0;
+          var outCap = expectedSize > 0 ? expectedSize : Math.max(256, input.length * 3);
+          var out = new Uint8Array(outCap);
+          var outPos = 0;
+
+          function ensureOut(add) {
+            if (outPos + add <= out.length) return;
+            var nextCap = Math.max(out.length * 2, outPos + add + 1024);
+            var next = new Uint8Array(nextCap);
+            next.set(out);
+            out = next;
+          }
+
+          function readBits(n) {
+            while (bitCnt < n) {
+              if (pos >= input.length) throw new Error('Eksik sıkıştırılmış veri.');
+              bitBuf |= (input[pos++] << bitCnt);
+              bitCnt += 8;
+            }
+            var val = bitBuf & ((1 << n) - 1);
+            bitBuf >>>= n;
+            bitCnt -= n;
+            return val;
+          }
+
+          function readSym(tree) {
+            var code = 0;
+            for (var len = 1; len <= tree.maxBits; len++) {
+              code = (code << 1) | readBits(1);
+              var sym = tree.table[(len << 16) | code];
+              if (sym !== undefined) return sym;
+            }
+            throw new Error('Geçersiz Huffman kodu.');
+          }
+
+          var bfinal = 0;
+          while (!bfinal) {
+            bfinal = readBits(1);
+            var btype = readBits(2);
+            if (btype === 0) {
+              bitBuf = 0;
+              bitCnt = 0;
+              var len = input[pos] | (input[pos + 1] << 8);
+              pos += 4;
+              ensureOut(len);
+              out.set(input.subarray(pos, pos + len), outPos);
+              pos += len;
+              outPos += len;
+            } else if (btype === 1 || btype === 2) {
+              var litTree, distTree;
+              if (btype === 1) {
+                litTree = fixedLitTree;
+                distTree = fixedDistTree;
+              } else {
+                var hlit = readBits(5) + 257;
+                var hdist = readBits(5) + 1;
+                var hclen = readBits(4) + 4;
+                var clLens = [];
+                var k;
+                for (k = 0; k < 19; k++) clLens[k] = 0;
+                for (k = 0; k < hclen; k++) clLens[CLORDER[k]] = readBits(3);
+                var clTree = buildTree(clLens);
+                var allLens = [];
+                while (allLens.length < hlit + hdist) {
+                  var sym = readSym(clTree);
+                  if (sym < 16) {
+                    allLens.push(sym);
+                  } else if (sym === 16) {
+                    var rep = readBits(2) + 3;
+                    var prev = allLens[allLens.length - 1] || 0;
+                    while (rep--) allLens.push(prev);
+                  } else if (sym === 17) {
+                    var rep0 = readBits(3) + 3;
+                    while (rep0--) allLens.push(0);
+                  } else {
+                    var rep0b = readBits(7) + 11;
+                    while (rep0b--) allLens.push(0);
+                  }
+                }
+                litTree = buildTree(allLens.slice(0, hlit));
+                distTree = buildTree(allLens.slice(hlit, hlit + hdist));
+              }
+
+              while (true) {
+                var s = readSym(litTree);
+                if (s < 256) {
+                  ensureOut(1);
+                  out[outPos++] = s;
+                } else if (s === 256) {
+                  break;
+                } else {
+                  var li = s - 257;
+                  var length = LENS[li] + (LEXT[li] ? readBits(LEXT[li]) : 0);
+                  var di = readSym(distTree);
+                  var dist = DISTS[di] + (DEXT[di] ? readBits(DEXT[di]) : 0);
+                  ensureOut(length);
+                  for (var m = 0; m < length; m++) {
+                    out[outPos] = out[outPos - dist];
+                    outPos++;
+                  }
+                }
+              }
+            } else {
+              throw new Error('Geçersiz deflate blok tipi.');
+            }
+          }
+          return out.subarray(0, outPos);
+        }
+
+        return { inflateRaw: inflateRaw };
+      })();
+
+      function parseZipBuiltin(arrayBuffer) {
+        var bytes = new Uint8Array(arrayBuffer);
+        var dv = new DataView(arrayBuffer);
+        var eocdPos = -1;
+        var minPos = Math.max(0, bytes.length - 65557);
+        for (var i = bytes.length - 22; i >= minPos; i--) {
+          if (bytes[i] === 0x50 && bytes[i + 1] === 0x4B && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
+            eocdPos = i;
+            break;
+          }
+        }
+        if (eocdPos === -1) throw new Error('Geçerli ZIP/EPUB yapısı bulunamadı.');
+
+        var totalEntries = dv.getUint16(eocdPos + 10, true);
+        var cdOffset = dv.getUint32(eocdPos + 16, true);
+        var entries = {};
+        var entryNames = [];
+        var offset = cdOffset;
+
+        for (var e = 0; e < totalEntries; e++) {
+          if (offset + 46 > bytes.length) break;
+          if (dv.getUint32(offset, true) !== 0x02014B50) break;
+          var method = dv.getUint16(offset + 10, true);
+          var compSize = dv.getUint32(offset + 20, true);
+          var uncompSize = dv.getUint32(offset + 24, true);
+          var nameLen = dv.getUint16(offset + 28, true);
+          var extraLen = dv.getUint16(offset + 30, true);
+          var commentLen = dv.getUint16(offset + 32, true);
+          var localOff = dv.getUint32(offset + 42, true);
+          var nameBytes = bytes.subarray(offset + 46, offset + 46 + nameLen);
+          var name = decodeUtf8Bytes(nameBytes);
+          offset += 46 + nameLen + extraLen + commentLen;
+
+          if (name.charAt(name.length - 1) === '/') continue;
+          entries[name] = {
+            name: name,
+            method: method,
+            compSize: compSize,
+            uncompSize: uncompSize,
+            localOff: localOff
+          };
+          entryNames.push(name);
+        }
+
+        function extractBytes(entry) {
+          var lo = entry.localOff;
+          if (lo + 30 > bytes.length || dv.getUint32(lo, true) !== 0x04034B50) {
+            throw new Error('ZIP dosya başlığı okunamadı: ' + entry.name);
+          }
+          var lNameLen = dv.getUint16(lo + 26, true);
+          var lExtraLen = dv.getUint16(lo + 28, true);
+          var dataStart = lo + 30 + lNameLen + lExtraLen;
+          var compSlice = bytes.subarray(dataStart, dataStart + entry.compSize);
+          if (entry.method === 0) return compSlice;
+          if (entry.method === 8) return TinyInflate.inflateRaw(compSlice, entry.uncompSize);
+          throw new Error('Desteklenmeyen ZIP sıkıştırma yöntemi: ' + entry.method);
+        }
+
+        return {
+          names: entryNames,
+          getText: function (name) {
+            return new Promise(function (resolve, reject) {
+              try {
+                var en = entries[name];
+                if (!en) { resolve(null); return; }
+                resolve(decodeUtf8Bytes(extractBytes(en)));
+              } catch (err) { reject(err); }
+            });
+          },
+          getBase64: function (name) {
+            return new Promise(function (resolve, reject) {
+              try {
+                var en = entries[name];
+                if (!en) { resolve(null); return; }
+                resolve(uint8ToBase64(extractBytes(en)));
+              } catch (err) { reject(err); }
+            });
+          }
+        };
+      }
+
+      // ---------------------------------------------------------------------
+      // 6. ASYNC EXTERNAL SCRIPT LOADERS (PDF.js ES5 + JSZip)
+      // ---------------------------------------------------------------------
+      var pdfJsPromise = null;
+      var activePdfCmapUrl = '';
+
+      function loadScriptUrl(src) {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = function () { resolve(); };
+          s.onerror = function () { reject(new Error('Yüklenemedi: ' + src)); };
+          document.body.appendChild(s);
+        });
+      }
+
+      function ensurePdfJs() {
+        if (window.pdfjsLib && window.pdfjsLib.getDocument) {
+          return Promise.resolve(window.pdfjsLib);
+        }
+        if (pdfJsPromise) return pdfJsPromise;
+
+        var sources = [
+          {
+            js: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/es5/build/pdf.min.js',
+            worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/es5/build/pdf.worker.min.js',
+            cmaps: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/cmaps/'
+          },
+          {
+            js: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.6.347/es5/build/pdf.min.js',
+            worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.6.347/es5/build/pdf.worker.min.js',
+            cmaps: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.6.347/cmaps/'
+          },
+          {
+            js: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js',
+            worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js',
+            cmaps: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@2.6.347/cmaps/'
+          }
+        ];
+
+        var idx = 0;
+        pdfJsPromise = new Promise(function (resolve, reject) {
+          function tryNext() {
+            if (idx >= sources.length) {
+              pdfJsPromise = null;
+              reject(new Error('PDF motoru yüklenemedi. İnternet bağlantınızı kontrol edin.'));
+              return;
+            }
+            var src = sources[idx++];
+            loadScriptUrl(src.js).then(function () {
+              if (window.pdfjsLib && window.pdfjsLib.getDocument) {
+                if (window.pdfjsLib.GlobalWorkerOptions) {
+                  window.pdfjsLib.GlobalWorkerOptions.workerSrc = src.worker;
+                }
+                activePdfCmapUrl = src.cmaps;
+                resolve(window.pdfjsLib);
+              } else {
+                tryNext();
+              }
+            }).catch(tryNext);
+          }
+          tryNext();
+        });
+        return pdfJsPromise;
+      }
+
+      var jsZipPromise = null;
+      function tryLoadJsZip() {
+        if (window.JSZip) return Promise.resolve(window.JSZip);
+        if (jsZipPromise) return jsZipPromise;
+        var urls = [
+          'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+          'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+          'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.5/jszip.min.js'
+        ];
+        var idx = 0;
+        jsZipPromise = new Promise(function (resolve) {
+          function next() {
+            if (idx >= urls.length) {
+              resolve(null);
+              return;
+            }
+            loadScriptUrl(urls[idx++]).then(function () {
+              if (window.JSZip) resolve(window.JSZip);
+              else next();
+            }).catch(next);
+          }
+          next();
+        });
+        return jsZipPromise;
+      }
+
+      function openZipArchive(arrayBuffer) {
+        if (window.JSZip) {
+          return window.JSZip.loadAsync(arrayBuffer).then(function (zip) {
+            var names = Object.keys(zip.files || {}).filter(function (k) {
+              return !zip.files[k].dir;
+            });
+            return {
+              names: names,
+              getText: function (name) {
+                var f = zip.file(name);
+                return f ? f.async('string') : Promise.resolve(null);
+              },
+              getBase64: function (name) {
+                var f = zip.file(name);
+                return f ? f.async('base64') : Promise.resolve(null);
+              }
+            };
+          }).catch(function () {
+            return parseZipBuiltin(arrayBuffer);
+          });
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            resolve(parseZipBuiltin(arrayBuffer));
+          } catch (e) {
+            tryLoadJsZip().then(function (JZ) {
+              if (!JZ) { reject(e); return; }
+              JZ.loadAsync(arrayBuffer).then(function (zip) {
+                var names = Object.keys(zip.files || {}).filter(function (k) {
+                  return !zip.files[k].dir;
+                });
+                resolve({
+                  names: names,
+                  getText: function (name) {
+                    var f = zip.file(name);
+                    return f ? f.async('string') : Promise.resolve(null);
+                  },
+                  getBase64: function (name) {
+                    var f = zip.file(name);
+                    return f ? f.async('base64') : Promise.resolve(null);
+                  }
+                });
+              }).catch(reject);
+            });
+          }
+        });
+      }
+
       // ---------------------------------------------------------------------
       // 7. PURE ES5 GITHUB PRIVATE REPO SYNC MODULE (XMLHttpRequest ONLY)
       // ---------------------------------------------------------------------
-      var MAX_CLOUD_FILE_BYTES = 50 * 1024 * 1024; // 50 MB tek dosya sınırı (GitHub API + iPad RAM güvenli)
+      var MAX_CLOUD_FILE_BYTES = 50 * 1024 * 1024; // 50 MB tek dosya sınırı
       var GH_META_PATH = 'folio-data.json';
 
       var CloudSync = (function () {
@@ -2523,7 +3491,7 @@
             }
           }
 
-          // 1. Merge Folders (respecting delete tombstones)
+          // 1. Merge Folders
           var folderMap = {};
           var i;
           for (i = 0; i < state.folders.length; i++) {
@@ -2585,7 +3553,7 @@
                 totalPages: rb.totalPages || 1,
                 scrollRatio: rb.scrollRatio || 0,
                 readingSeconds: rb.readingSeconds || 0,
-                lastRead: rb.lastRead || Date.now(),
+                lastRead: rb.lastRead || 0,
                 updatedAt: rb.updatedAt || Date.now()
               };
               if (Array.isArray(remoteBookmarks[rb.id])) state.bookmarks[rb.id] = remoteBookmarks[rb.id];
@@ -2648,7 +3616,6 @@
                 return { sha: sha, data: null };
               }
             }
-            // If folio-data.json > 1 MB (lots of covers), fetch via Git Blob API
             if (sha) {
               return ghRequest({
                 method: 'GET',
@@ -2740,16 +3707,141 @@
 
         function findRemoteBookSha(storagePath) {
           var c = getConfig();
+          var norm = String(storagePath || '').replace(/^\/+/, '');
+          var lastSlash = norm.lastIndexOf('/');
+          var dirEndpoint = lastSlash !== -1
+            ? '/contents/' + encodePathSegments(norm.substring(0, lastSlash))
+            : '/contents';
           return ghRequest({
             method: 'GET',
-            path: repoBasePath(c) + '/contents/books?ref=' + encodeURIComponent(c.branch)
+            path: repoBasePath(c) + dirEndpoint + '?ref=' + encodeURIComponent(c.branch)
           }).then(function (list) {
             if (!Array.isArray(list)) return '';
             for (var i = 0; i < list.length; i++) {
-              if (list[i] && list[i].path === storagePath) return list[i].sha || '';
+              if (list[i] && list[i].path === norm) return list[i].sha || '';
             }
             return '';
           }).catch(function () { return ''; });
+        }
+
+        function hashPathId(str) {
+          var h1 = 5381;
+          var h2 = 52711;
+          var s = String(str || '');
+          for (var i = 0; i < s.length; i++) {
+            var ch = s.charCodeAt(i);
+            h1 = ((h1 << 5) + h1 + ch) & 0x7fffffff;
+            h2 = ((h2 << 5) - h2 + ch) & 0x7fffffff;
+          }
+          return h1.toString(36) + '_' + h2.toString(36);
+        }
+
+        function discoverRepoBooks() {
+          var c = getConfig();
+          return ghRequest({
+            method: 'GET',
+            path: repoBasePath(c) + '/git/trees/' + encodeURIComponent(c.branch) + '?recursive=1'
+          }).then(function (treeResp) {
+            if (!treeResp || !Array.isArray(treeResp.tree)) return false;
+            var changed = false;
+            var booksByPath = {};
+            var booksById = {};
+            var foldersByLower = {};
+            var i;
+
+            for (i = 0; i < state.books.length; i++) {
+              var eb = state.books[i];
+              booksById[eb.id] = eb;
+              if (eb.storagePath) booksByPath[eb.storagePath] = eb;
+            }
+            for (i = 0; i < state.folders.length; i++) {
+              var ef = state.folders[i];
+              if (ef && ef.name) foldersByLower[ef.name.toLowerCase()] = ef;
+            }
+
+            for (i = 0; i < treeResp.tree.length; i++) {
+              var entry = treeResp.tree[i];
+              if (!entry || entry.type !== 'blob' || !entry.path) continue;
+              var fullPath = String(entry.path);
+              if (fullPath.charAt(0) === '.' || fullPath.indexOf('__MACOSX/') === 0) continue;
+              if (!/\.(pdf|epub)$/i.test(fullPath)) continue;
+
+              var existing = booksByPath[fullPath];
+              if (existing) {
+                if (entry.sha && existing.githubSha !== entry.sha) {
+                  existing.githubSha = entry.sha;
+                  changed = true;
+                }
+                if (entry.size && !existing.fileSize) {
+                  existing.fileSize = entry.size;
+                  changed = true;
+                }
+                continue;
+              }
+
+              var parts = fullPath.split('/');
+              var fileName = parts[parts.length - 1];
+              var folderName = '';
+              if (parts.length === 2) {
+                if (parts[0].toLowerCase() !== 'books') folderName = parts[0];
+              } else if (parts.length > 2) {
+                folderName = (parts[0].toLowerCase() === 'books') ? parts[1] : parts[0];
+              }
+
+              var folderId = null;
+              if (folderName) {
+                var fKey = folderName.toLowerCase();
+                var targetFolder = foldersByLower[fKey];
+                if (!targetFolder) {
+                  targetFolder = {
+                    id: 'fld_gh_' + hashPathId(fKey),
+                    name: folderName,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now()
+                  };
+                  state.folders.push(targetFolder);
+                  foldersByLower[fKey] = targetFolder;
+                  changed = true;
+                }
+                folderId = targetFolder.id;
+              }
+
+              var bookId = 'gh_' + hashPathId(fullPath);
+              if (booksById[bookId]) {
+                booksById[bookId].storagePath = fullPath;
+                if (entry.sha) booksById[bookId].githubSha = entry.sha;
+                changed = true;
+                continue;
+              }
+
+              var isEpub = /\.epub$/i.test(fileName);
+              var cleanTitle = fileName.replace(/\.(pdf|epub)$/i, '').replace(/_/g, ' ').trim() || fileName;
+              var newBook = {
+                id: bookId,
+                title: cleanTitle,
+                author: '',
+                format: isEpub ? 'epub' : 'pdf',
+                folderId: folderId,
+                storagePath: fullPath,
+                githubSha: entry.sha || '',
+                fileSize: entry.size || 0,
+                cover: '',
+                currentPage: 1,
+                totalPages: 1,
+                scrollRatio: 0,
+                readingSeconds: 0,
+                lastRead: 0,
+                updatedAt: Date.now()
+              };
+              state.books.push(newBook);
+              booksByPath[fullPath] = newBook;
+              booksById[bookId] = newBook;
+              changed = true;
+            }
+            return changed;
+          }).catch(function () {
+            return false;
+          });
         }
 
         function uploadBookFile(book, arrayBuffer, onProgress) {
@@ -2796,7 +3888,6 @@
             return Promise.reject(new Error('GitHub dosyası bulunamadı.'));
           }
           var c = getConfig();
-          // Primary: raw download via Contents API (supports up to 100 MB directly)
           return ghRequest({
             method: 'GET',
             path: repoBasePath(c) + '/contents/' + encodePathSegments(book.storagePath) + '?ref=' + encodeURIComponent(c.branch),
@@ -2804,7 +3895,6 @@
             responseType: 'arraybuffer',
             onDownloadProgress: onProgress
           }).catch(function () {
-            // Fallback: look up blob SHA and fetch via Git Blobs API
             var shaProm = book.githubSha ? Promise.resolve(book.githubSha) : findRemoteBookSha(book.storagePath);
             return shaProm.then(function (sha) {
               if (!sha) throw new Error('Kitap dosyası GitHub deposunda bulunamadı.');
@@ -2859,6 +3949,9 @@
               mergeRemotePayload(fetched.data);
               persistAllMeta();
             }
+            return discoverRepoBooks();
+          }).then(function (discovered) {
+            if (discovered) persistAllMeta();
             return putMetaToGithub(true);
           }).then(function () {
             if (state.view === 'home') renderHome();
@@ -2897,7 +3990,7 @@
                 showCloudProgress('GitHub\'a Yükleniyor (' + idx + '/' + toUpload.length + ')', bk.title, 5);
                 uploadBookFile(bk, buf, function (loaded, total) {
                   var pct = total > 0 ? Math.round((loaded / total) * 100) : 0;
-                  showCloudProgress('GitHub\'a Yükleniyor (' + idx + '/' + toUpload.length + ')', bk.title + ' • %' + pct, pct);
+                  showCloudProgress('GitHub\'a Yükleniyor (' + idx + '/' + toUpload.length + ')', bk.title + ' \u2022 %' + pct, pct);
                 }).then(function (sp) {
                   if (sp) uploadedCount++;
                   res();
@@ -2981,8 +4074,462 @@
       }
 
       // ---------------------------------------------------------------------
-      // 8. READING TIME TRACKER (1-SECOND ACTIVE INTERVAL + 20S CLOUD SYNC)
-// ... existing code ... -->
+      // 8. ACTIVE READING TIME TRACKER
+      // ---------------------------------------------------------------------
+      var unsavedTicks = 0;
+      function markActivity() {
+        state.lastActivityAt = Date.now();
+      }
+      document.addEventListener('touchstart', markActivity, true);
+      document.addEventListener('mousemove', markActivity, true);
+      document.addEventListener('keydown', markActivity, true);
+      document.addEventListener('scroll', markActivity, true);
+
+      setInterval(function () {
+        if (state.view !== 'reader' || !state.currentBook) return;
+        if (document.hidden) return;
+        if (Date.now() - state.lastActivityAt > 120000) return;
+
+        var tk = todayKey();
+        state.currentBook.readingSeconds = (state.currentBook.readingSeconds || 0) + 1;
+        state.currentBook.lastRead = Date.now();
+        state.currentBook.updatedAt = Date.now();
+        state.totalReadingSeconds = (state.totalReadingSeconds || 0) + 1;
+        state.dailyStats[tk] = (state.dailyStats[tk] || 0) + 1;
+        unsavedTicks++;
+        updateTimeDisplays();
+
+        if (unsavedTicks >= 15) {
+          unsavedTicks = 0;
+          persistAllMeta();
+          if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+        }
+      }, 1000);
+
+      // ---------------------------------------------------------------------
+      // 9. VIEW NAVIGATION & RENDERING (HOME + FOLDER VIEWS)
+      // ---------------------------------------------------------------------
+      function switchView(viewName) {
+        closeAllFolderDropdowns();
+        el.settingsPopover.style.display = 'none';
+        state.view = viewName;
+        if (viewName === 'reader') {
+          el.appShell.style.display = 'none';
+          el.readerView.style.display = 'flex';
+        } else {
+          el.readerView.style.display = 'none';
+          el.appShell.style.display = 'block';
+          if (viewName === 'folder') {
+            el.homeView.style.display = 'none';
+            el.folderView.style.display = 'block';
+            renderFolderContents();
+          } else {
+            el.folderView.style.display = 'none';
+            el.homeView.style.display = 'block';
+            renderHome();
+          }
+        }
+        updateTimeDisplays();
+      }
+
+      function computeFolderStats(folderId) {
+        var count = 0;
+        var sec = 0;
+        for (var i = 0; i < state.books.length; i++) {
+          var b = state.books[i];
+          var match = (folderId === '__all__') ||
+                      (folderId === '__unfiled__' && !b.folderId) ||
+                      (b.folderId === folderId);
+          if (match) {
+            count++;
+            sec += (b.readingSeconds || 0);
+          }
+        }
+        return { count: count, seconds: sec };
+      }
+
+      function getMostRecentBook() {
+        if (!state.books.length) return null;
+        var best = state.books[0];
+        for (var i = 1; i < state.books.length; i++) {
+          var b = state.books[i];
+          var bTime = b.lastRead || b.updatedAt || 0;
+          var bestTime = best.lastRead || best.updatedAt || 0;
+          if (bTime > bestTime) best = b;
+        }
+        return best;
+      }
+
+      function renderHome() {
+        updateTimeDisplays();
+        var recent = getMostRecentBook();
+        if (recent) {
+          el.continueSection.style.display = 'block';
+          el.continueTitle.textContent = recent.title || 'Adsız Kitap';
+          el.continueFormat.textContent = (recent.format || 'pdf').toUpperCase();
+          el.continueFormat.className = 'format-badge ' + (recent.format === 'epub' ? 'format-badge-epub' : 'format-badge-pdf');
+          if (recent.author) {
+            el.continueAuthor.textContent = recent.author;
+            el.continueAuthor.style.display = 'block';
+          } else {
+            el.continueAuthor.style.display = 'none';
+          }
+          el.continueFolder.textContent = getFolderName(recent.folderId);
+
+          var localOk = isBookCachedLocally(recent.id);
+          if (localOk) {
+            el.continueStorageBadge.textContent = recent.storagePath ? 'Cihazda + Bulut' : 'Cihazda';
+            el.continueStorageBadge.className = 'pill-badge pill-badge-local';
+          } else {
+            el.continueStorageBadge.textContent = 'Bulutta';
+            el.continueStorageBadge.className = 'pill-badge pill-badge-remote';
+          }
+
+          var cur = recent.currentPage || 1;
+          var tot = Math.max(1, recent.totalPages || 1);
+          var pct = Math.min(100, Math.round((cur / tot) * 100));
+          var unit = recent.format === 'epub' ? 'Bölüm ' : 'Sayfa ';
+          el.continueProgressText.textContent = unit + cur + ' / ' + tot + ' \u2022 %' + pct;
+          el.continueReadTime.textContent = 'Okuma: ' + formatDuration(recent.readingSeconds || 0);
+          el.continueTimeAgo.textContent = formatRelativeTime(recent.lastRead);
+          el.continueProgressBar.style.width = pct + '%';
+
+          el.continueCover.innerHTML = '';
+          if (recent.cover) {
+            var img = document.createElement('img');
+            img.src = recent.cover;
+            img.alt = recent.title || '';
+            el.continueCover.appendChild(img);
+          } else {
+            el.continueCover.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>';
+          }
+          el.continueResumeBtn.onclick = function () {
+            openBookById(recent.id, 'home');
+          };
+        } else {
+          el.continueSection.style.display = 'none';
+        }
+
+        // Render Custom Folders vertically with compact 3-dot menu
+        el.customFoldersStack.innerHTML = '';
+        if (!state.folders.length) {
+          var hint = document.createElement('div');
+          hint.className = 'folder-empty-hint';
+          hint.innerHTML = '<p>Henüz klasör oluşturmadın. Kitaplarını konularına göre ayırmak için klasör ekleyebilirsin.</p>';
+          var hintBtn = document.createElement('button');
+          hintBtn.type = 'button';
+          hintBtn.className = 'btn btn-primary btn-sm';
+          hintBtn.textContent = '+ Yeni Klasör Oluştur';
+          hintBtn.onclick = function () { openFolderModal('create', null); };
+          hint.appendChild(hintBtn);
+          el.customFoldersStack.appendChild(hint);
+        } else {
+          for (var i = 0; i < state.folders.length; i++) {
+            (function (folder) {
+              var st = computeFolderStats(folder.id);
+              var row = document.createElement('div');
+              row.className = 'folder-row';
+              row.setAttribute('role', 'button');
+              row.setAttribute('tabindex', '0');
+
+              var left = document.createElement('div');
+              left.className = 'folder-row-left';
+              left.innerHTML =
+                '<div class="folder-row-icon">' +
+                  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>' +
+                  '</svg>' +
+                '</div>' +
+                '<div class="folder-row-text">' +
+                  '<div class="folder-row-name"></div>' +
+                  '<div class="folder-row-meta"></div>' +
+                '</div>';
+              left.querySelector('.folder-row-name').textContent = folder.name;
+              left.querySelector('.folder-row-meta').textContent = st.count + ' kitap \u2022 ' + formatDuration(st.seconds) + ' okundu';
+
+              var right = document.createElement('div');
+              right.className = 'folder-row-right';
+
+              var menuWrap = document.createElement('div');
+              menuWrap.className = 'folder-menu-wrap';
+
+              var menuBtn = document.createElement('button');
+              menuBtn.type = 'button';
+              menuBtn.className = 'folder-menu-btn';
+              menuBtn.setAttribute('aria-label', 'Klasör seçenekleri');
+              menuBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>';
+
+              var dropdown = document.createElement('div');
+              dropdown.className = 'folder-dropdown';
+
+              var renameItem = document.createElement('button');
+              renameItem.type = 'button';
+              renameItem.className = 'folder-dropdown-item';
+              renameItem.textContent = 'Yeniden Adlandır';
+              renameItem.onclick = function (ev) {
+                ev.stopPropagation();
+                closeAllFolderDropdowns();
+                openFolderModal('rename', folder.id);
+              };
+
+              var deleteItem = document.createElement('button');
+              deleteItem.type = 'button';
+              deleteItem.className = 'folder-dropdown-item folder-dropdown-danger';
+              deleteItem.textContent = 'Klasörü Sil';
+              deleteItem.onclick = function (ev) {
+                ev.stopPropagation();
+                closeAllFolderDropdowns();
+                confirmDeleteFolder(folder.id);
+              };
+
+              dropdown.appendChild(renameItem);
+              dropdown.appendChild(deleteItem);
+
+              menuBtn.onclick = function (ev) {
+                ev.stopPropagation();
+                var wasOpen = dropdown.classList.contains('open');
+                closeAllFolderDropdowns();
+                if (!wasOpen) dropdown.classList.add('open');
+              };
+
+              menuWrap.appendChild(menuBtn);
+              menuWrap.appendChild(dropdown);
+              right.appendChild(menuWrap);
+
+              var chev = document.createElement('span');
+              chev.className = 'folder-chevron';
+              chev.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+              right.appendChild(chev);
+
+              row.appendChild(left);
+              row.appendChild(right);
+              row.onclick = function () {
+                openFolderView(folder.id);
+              };
+              el.customFoldersStack.appendChild(row);
+            })(state.folders[i]);
+          }
+        }
+
+        var unfiledStats = computeFolderStats('__unfiled__');
+        el.unfiledFolderMeta.textContent = unfiledStats.count + ' kitap \u2022 ' + formatDuration(unfiledStats.seconds) + ' okundu';
+        var allStats = computeFolderStats('__all__');
+        el.allBooksFolderMeta.textContent = allStats.count + ' kitap \u2022 ' + formatDuration(allStats.seconds) + ' okundu';
+      }
+
+      function openFolderView(folderId) {
+        state.activeFolderId = folderId;
+        switchView('folder');
+      }
+
+      function renderFolderContents() {
+        closeAllFolderDropdowns();
+        var fid = state.activeFolderId;
+        var isCustom = (fid !== '__all__' && fid !== '__unfiled__');
+        var title = fid === '__all__' ? 'Tüm Kitaplar' : (fid === '__unfiled__' ? 'Klasörsüz Kitaplar' : getFolderName(fid));
+        var st = computeFolderStats(fid);
+        el.folderViewTitle.textContent = title;
+        el.folderViewSub.textContent = st.count + ' kitap \u2022 ' + formatDuration(st.seconds) + ' okundu';
+        el.folderHeaderMenuWrap.style.display = isCustom ? 'inline-flex' : 'none';
+
+        var filtered = [];
+        for (var i = 0; i < state.books.length; i++) {
+          var b = state.books[i];
+          if (fid === '__all__' || (fid === '__unfiled__' && !b.folderId) || b.folderId === fid) {
+            filtered.push(b);
+          }
+        }
+        filtered.sort(function (a, b) {
+          var ta = a.lastRead || 0;
+          var tb = b.lastRead || 0;
+          if (tb !== ta) return tb - ta;
+          return (a.title || '').localeCompare(b.title || '');
+        });
+
+        el.bookGrid.innerHTML = '';
+        if (!filtered.length) {
+          el.emptyFolderCard.style.display = 'block';
+          return;
+        }
+        el.emptyFolderCard.style.display = 'none';
+
+        for (var j = 0; j < filtered.length; j++) {
+          (function (book) {
+            var col = document.createElement('div');
+            col.className = 'book-col';
+            var card = document.createElement('div');
+            card.className = 'book-card';
+
+            var coverBtn = document.createElement('button');
+            coverBtn.type = 'button';
+            coverBtn.className = 'book-cover-btn';
+            coverBtn.onclick = function () { openBookById(book.id, 'folder'); };
+
+            var fmtBadge = document.createElement('span');
+            fmtBadge.className = 'book-cover-badge format-badge ' + (book.format === 'epub' ? 'format-badge-epub' : 'format-badge-pdf');
+            fmtBadge.textContent = (book.format || 'pdf').toUpperCase();
+            coverBtn.appendChild(fmtBadge);
+
+            var localOk = isBookCachedLocally(book.id);
+            var stBadge = document.createElement('span');
+            stBadge.className = 'book-storage-badge pill-badge ' + (localOk ? 'pill-badge-local' : 'pill-badge-remote');
+            stBadge.textContent = localOk ? (book.storagePath ? 'Cihaz+Bulut' : 'Cihazda') : 'Bulutta';
+            coverBtn.appendChild(stBadge);
+
+            if (book.cover) {
+              var img = document.createElement('img');
+              img.src = book.cover;
+              img.alt = book.title || '';
+              coverBtn.appendChild(img);
+            } else {
+              var fb = document.createElement('div');
+              fb.className = 'book-cover-fallback';
+              fb.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><div style="margin-top:8px;font-size:12px;font-weight:600;">' + (book.format === 'epub' ? 'EPUB Kitap' : 'PDF Kitap') + '</div>';
+              coverBtn.appendChild(fb);
+            }
+
+            var body = document.createElement('div');
+            body.className = 'book-body';
+
+            var h3 = document.createElement('h3');
+            h3.className = 'book-title';
+            h3.textContent = book.title || 'Adsız Kitap';
+            body.appendChild(h3);
+
+            if (book.author) {
+              var au = document.createElement('div');
+              au.className = 'book-author';
+              au.textContent = book.author;
+              body.appendChild(au);
+            }
+
+            var cur = book.currentPage || 1;
+            var tot = Math.max(1, book.totalPages || 1);
+            var pct = Math.min(100, Math.round((cur / tot) * 100));
+            var unit = book.format === 'epub' ? 'Bölüm ' : 'Sayfa ';
+
+            var metaRow = document.createElement('div');
+            metaRow.className = 'book-meta-row';
+            metaRow.innerHTML = '<span>' + unit + cur + ' / ' + tot + '</span><span>%' + pct + '</span>';
+            body.appendChild(metaRow);
+
+            var track = document.createElement('div');
+            track.className = 'progress-track';
+            var fill = document.createElement('div');
+            fill.className = 'progress-fill';
+            fill.style.width = pct + '%';
+            track.appendChild(fill);
+            body.appendChild(track);
+
+            var timeRow = document.createElement('div');
+            timeRow.className = 'book-time-row';
+            timeRow.textContent = 'Okuma: ' + formatDuration(book.readingSeconds || 0);
+            body.appendChild(timeRow);
+
+            var acts = document.createElement('div');
+            acts.className = 'book-card-actions';
+
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'btn btn-primary btn-sm';
+            openBtn.textContent = 'Oku';
+            openBtn.onclick = function () { openBookById(book.id, 'folder'); };
+
+            var rightBtns = document.createElement('div');
+            var moveBtn = document.createElement('button');
+            moveBtn.type = 'button';
+            moveBtn.className = 'btn btn-sm';
+            moveBtn.style.marginRight = '6px';
+            moveBtn.textContent = 'Taşı';
+            moveBtn.onclick = function () { openMoveModal(book.id); };
+
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-ghost btn-sm';
+            delBtn.style.color = 'var(--danger)';
+            delBtn.textContent = 'Sil';
+            delBtn.onclick = function () { confirmDeleteBook(book.id); };
+
+            rightBtns.appendChild(moveBtn);
+            rightBtns.appendChild(delBtn);
+            acts.appendChild(openBtn);
+            acts.appendChild(rightBtns);
+            body.appendChild(acts);
+
+            card.appendChild(coverBtn);
+            card.appendChild(body);
+            col.appendChild(card);
+            el.bookGrid.appendChild(col);
+          })(filtered[j]);
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // 10. FOLDER & BOOK MODALS (CREATE, RENAME, MOVE, DELETE)
+      // ---------------------------------------------------------------------
+      function openFolderModal(mode, folderId) {
+        state.folderModalMode = mode;
+        state.folderModalTargetId = folderId || null;
+        if (mode === 'rename' && folderId) {
+          el.folderModalTitle.textContent = 'Klasörü Yeniden Adlandır';
+          el.folderModalDesc.textContent = 'Yeni klasör adını girin.';
+          el.folderNameInput.value = getFolderName(folderId);
+        } else {
+          el.folderModalTitle.textContent = 'Yeni Klasör';
+          el.folderModalDesc.textContent = 'Kitaplarını düzenlemek için klasör adı gir.';
+          el.folderNameInput.value = '';
+        }
+        el.folderModal.style.display = 'flex';
+        setTimeout(function () { try { el.folderNameInput.focus(); } catch (e) {} }, 50);
+      }
+
+      function saveFolderModal() {
+        var name = (el.folderNameInput.value || '').trim();
+        if (!name) return;
+        if (state.folderModalMode === 'rename' && state.folderModalTargetId) {
+          for (var i = 0; i < state.folders.length; i++) {
+            if (state.folders[i].id === state.folderModalTargetId) {
+              state.folders[i].name = name;
+              state.folders[i].updatedAt = Date.now();
+              break;
+            }
+          }
+        } else {
+          state.folders.push({
+            id: 'fld_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+            name: name,
+            createdAt: Date.now(),
+            updatedAt: Date.now()
+          });
+        }
+        persistAllMeta();
+        if (CloudSync.isConnected()) CloudSync.pushFolder();
+        el.folderModal.style.display = 'none';
+        if (state.view === 'folder') renderFolderContents();
+        else renderHome();
+      }
+
+      function openConfirmModal(title, desc, okLabel, cb) {
+        el.confirmModalTitle.textContent = title;
+        el.confirmModalDesc.textContent = desc;
+        el.okConfirmBtn.textContent = okLabel || 'Sil';
+        state.confirmCallback = cb;
+        el.confirmModal.style.display = 'flex';
+      }
+
+      function confirmDeleteFolder(folderId) {
+        var fname = getFolderName(folderId);
+        openConfirmModal(
+          'Klasörü Sil',
+          '"' + fname + '" klasörünü silmek istediğinize emin misiniz? İçindeki kitaplar silinmez, Klasörsüz Kitaplar bölümüne taşınır.',
+          'Klasörü Sil',
+          function () {
+            for (var i = 0; i < state.books.length; i++) {
+              if (state.books[i].folderId === folderId) {
+                state.books[i].folderId = null;
+                state.books[i].updatedAt = Date.now();
+              }
+            }
             var nextFolders = [];
             for (var f = 0; f < state.folders.length; f++) {
               if (state.folders[f].id !== folderId) nextFolders.push(state.folders[f]);
@@ -2992,7 +4539,22 @@
             persistAllMeta();
             if (CloudSync.isConnected()) CloudSync.deleteFolderRemote(folderId);
             if (state.view === 'folder' && state.activeFolderId === folderId) {
-// ... existing code ... -->
+              switchView('home');
+            } else {
+              renderHome();
+            }
+          }
+        );
+      }
+
+      function confirmDeleteBook(bookId) {
+        var book = getBookById(bookId);
+        if (!book) return;
+        openConfirmModal(
+          'Kitabı Sil',
+          '"' + book.title + '" kitabını kütüphaneden silmek istediğinize emin misiniz?',
+          'Sil',
+          function () {
             var nextBooks = [];
             for (var i = 0; i < state.books.length; i++) {
               if (state.books[i].id !== bookId) nextBooks.push(state.books[i]);
@@ -3001,9 +4563,1485 @@
             state.deletedBooks[bookId] = Date.now();
             delete state.bookmarks[bookId];
             delete state.notes[bookId];
+            dbDeleteFile(bookId);
             persistAllMeta();
-// ... existing code ... -->
-      // Cloud Modal events
+            if (CloudSync.isConnected()) CloudSync.deleteBookRemote(book);
+            if (state.view === 'folder') renderFolderContents();
+            else renderHome();
+          }
+        );
+      }
+
+      function openMoveModal(bookId) {
+        var book = getBookById(bookId);
+        if (!book) return;
+        state.moveModalBookId = bookId;
+        el.moveModalBookTitle.textContent = '"' + book.title + '" için klasör seçin:';
+        el.quickNewFolderInput.value = '';
+        el.moveFolderList.innerHTML = '';
+
+        function makeOption(label, fid) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'move-folder-option' + ((book.folderId || null) === fid ? ' selected' : '');
+          btn.innerHTML = '<span></span><span>' + ((book.folderId || null) === fid ? '\u2713' : '') + '</span>';
+          btn.firstChild.textContent = label;
+          btn.onclick = function () {
+            book.folderId = fid;
+            book.updatedAt = Date.now();
+            persistAllMeta();
+            if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+            el.moveModal.style.display = 'none';
+            if (state.view === 'folder') renderFolderContents();
+            else renderHome();
+          };
+          return btn;
+        }
+
+        el.moveFolderList.appendChild(makeOption('Klasörsüz Kitaplar', null));
+        for (var i = 0; i < state.folders.length; i++) {
+          el.moveFolderList.appendChild(makeOption(state.folders[i].name, state.folders[i].id));
+        }
+        el.moveModal.style.display = 'flex';
+      }
+
+      // ---------------------------------------------------------------------
+      // 11. BULLETPROOF EPUB PARSER & READER (PURE ES5)
+      // ---------------------------------------------------------------------
+      function normZipPath(path) {
+        var s = String(path || '').replace(/\\/g, '/').split('#')[0].split('?')[0];
+        try { s = decodeURIComponent(s); } catch (e) {}
+        var parts = s.split('/');
+        var out = [];
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          if (!p || p === '.') continue;
+          if (p === '..') { if (out.length) out.pop(); }
+          else out.push(p);
+        }
+        return out.join('/');
+      }
+
+      function resolveRelPath(baseFile, relHref) {
+        if (!relHref) return '';
+        var cleanHref = String(relHref).split('#')[0].split('?')[0];
+        if (cleanHref.charAt(0) === '/') return normZipPath(cleanHref.substring(1));
+        var idx = baseFile.lastIndexOf('/');
+        var dir = idx !== -1 ? baseFile.substring(0, idx + 1) : '';
+        return normZipPath(dir + cleanHref);
+      }
+
+      function parseXmlSafe(str) {
+        var parser = new DOMParser();
+        var doc = null;
+        try {
+          doc = parser.parseFromString(str, 'application/xml');
+          if (doc && doc.getElementsByTagName('parsererror').length === 0 && doc.documentElement) {
+            return doc;
+          }
+        } catch (e) {}
+        try {
+          return parser.parseFromString(str, 'text/html');
+        } catch (e2) {
+          return null;
+        }
+      }
+
+      function getElemsByLocal(root, localName) {
+        if (!root) return [];
+        var target = localName.toLowerCase();
+        var all = root.getElementsByTagName('*');
+        var out = [];
+        for (var i = 0; i < all.length; i++) {
+          var n = all[i];
+          var ln = (n.localName || n.nodeName || '').toLowerCase();
+          var colon = ln.indexOf(':');
+          if (colon !== -1) ln = ln.substring(colon + 1);
+          if (ln === target) out.push(n);
+        }
+        return out;
+      }
+
+      function guessMime(path) {
+        var p = String(path || '').toLowerCase();
+        if (/\.jpe?g$/.test(p)) return 'image/jpeg';
+        if (/\.png$/.test(p)) return 'image/png';
+        if (/\.gif$/.test(p)) return 'image/gif';
+        if (/\.svg$/.test(p)) return 'image/svg+xml';
+        if (/\.webp$/.test(p)) return 'image/webp';
+        return 'image/jpeg';
+      }
+
+      function parseEpubBuffer(arrayBuffer, fallbackTitle) {
+        return openZipArchive(arrayBuffer).then(function (zip) {
+          var mapExact = {};
+          var mapLower = {};
+          var i;
+          for (i = 0; i < zip.names.length; i++) {
+            var rawName = zip.names[i];
+            var np = normZipPath(rawName);
+            mapExact[np] = rawName;
+            mapLower[np.toLowerCase()] = rawName;
+          }
+
+          function findEntry(path) {
+            var np = normZipPath(path);
+            if (mapExact[np]) return mapExact[np];
+            if (mapLower[np.toLowerCase()]) return mapLower[np.toLowerCase()];
+            return null;
+          }
+
+          // Check DRM (ignore font obfuscation)
+          var encEntry = findEntry('META-INF/encryption.xml');
+          var drmCheckProm = encEntry ? zip.getText(encEntry).then(function (encXml) {
+            if (!encXml) return;
+            var encDoc = parseXmlSafe(encXml);
+            var encDatas = getElemsByLocal(encDoc, 'EncryptedData');
+            for (var k = 0; k < encDatas.length; k++) {
+              var mEls = getElemsByLocal(encDatas[k], 'EncryptionMethod');
+              var algo = (mEls.length && mEls[0].getAttribute('Algorithm')) ? mEls[0].getAttribute('Algorithm').toLowerCase() : '';
+              if (algo.indexOf('embedding') !== -1 || algo.indexOf('font') !== -1 || algo.indexOf('enc#rc') !== -1) continue;
+              var refs = getElemsByLocal(encDatas[k], 'CipherReference');
+              var uri = (refs.length && refs[0].getAttribute('URI')) ? refs[0].getAttribute('URI').toLowerCase() : '';
+              if (/\.(ttf|otf|woff2?)$/i.test(uri)) continue;
+              if (/\.(xhtml|html|htm|xml)$/i.test(uri) || !uri) {
+                throw new Error('Bu EPUB dosyası DRM korumalı olduğu için açılamıyor.');
+              }
+            }
+          }) : Promise.resolve();
+
+          return drmCheckProm.then(function () {
+            var containerEntry = findEntry('META-INF/container.xml');
+            var opfPathProm = containerEntry ? zip.getText(containerEntry).then(function (cXml) {
+              if (cXml) {
+                var cDoc = parseXmlSafe(cXml);
+                var rfs = getElemsByLocal(cDoc, 'rootfile');
+                if (rfs.length && rfs[0].getAttribute('full-path')) {
+                  return normZipPath(rfs[0].getAttribute('full-path'));
+                }
+                var m = cXml.match(/full-path\s*=\s*["']([^"']+)["']/i);
+                if (m && m[1]) return normZipPath(m[1]);
+              }
+              return '';
+            }) : Promise.resolve('');
+
+            return opfPathProm.then(function (opfPath) {
+              var opfEntry = opfPath ? findEntry(opfPath) : null;
+              if (!opfEntry) {
+                for (var n = 0; n < zip.names.length; n++) {
+                  if (/\.opf$/i.test(zip.names[n])) {
+                    opfEntry = zip.names[n];
+                    opfPath = normZipPath(opfEntry);
+                    break;
+                  }
+                }
+              }
+
+              var opfTextProm = opfEntry ? zip.getText(opfEntry) : Promise.resolve('');
+              return opfTextProm.then(function (opfXml) {
+                var title = fallbackTitle || 'EPUB Kitap';
+                var author = '';
+                var manifestById = {};
+                var spinePaths = [];
+                var navPath = '';
+                var ncxPath = '';
+                var coverPath = '';
+
+                if (opfXml) {
+                  var opfDoc = parseXmlSafe(opfXml);
+                  var titleEls = getElemsByLocal(opfDoc, 'title');
+                  if (titleEls.length && titleEls[0].textContent && titleEls[0].textContent.trim()) {
+                    title = titleEls[0].textContent.trim();
+                  }
+                  var creatorEls = getElemsByLocal(opfDoc, 'creator');
+                  if (creatorEls.length && creatorEls[0].textContent && creatorEls[0].textContent.trim()) {
+                    author = creatorEls[0].textContent.trim();
+                  }
+
+                  var coverMetaId = '';
+                  var metaEls = getElemsByLocal(opfDoc, 'meta');
+                  for (var mi = 0; mi < metaEls.length; mi++) {
+                    if ((metaEls[mi].getAttribute('name') || '').toLowerCase() === 'cover') {
+                      coverMetaId = metaEls[mi].getAttribute('content') || '';
+                    }
+                  }
+
+                  var itemEls = getElemsByLocal(opfDoc, 'item');
+                  for (var ii = 0; ii < itemEls.length; ii++) {
+                    var it = itemEls[ii];
+                    var iid = it.getAttribute('id') || '';
+                    var ihref = it.getAttribute('href') || '';
+                    var imedia = (it.getAttribute('media-type') || '').toLowerCase();
+                    var iprops = (it.getAttribute('properties') || '').toLowerCase();
+                    var fullP = resolveRelPath(opfPath, ihref);
+                    if (iid) manifestById[iid] = { href: fullP, mediaType: imedia, props: iprops };
+                    if (iprops.indexOf('nav') !== -1 && !navPath) navPath = fullP;
+                    if ((imedia.indexOf('dtbncx') !== -1 || /\.ncx$/i.test(fullP)) && !ncxPath) ncxPath = fullP;
+                    if (!coverPath && iprops.indexOf('cover-image') !== -1) coverPath = fullP;
+                    if (!coverPath && coverMetaId && iid === coverMetaId) coverPath = fullP;
+                  }
+
+                  if (!coverPath) {
+                    for (var cid in manifestById) {
+                      if (manifestById.hasOwnProperty(cid)) {
+                        var cm = manifestById[cid];
+                        if (cm.mediaType.indexOf('image/') === 0 && (cid.toLowerCase().indexOf('cover') !== -1 || cm.href.toLowerCase().indexOf('cover') !== -1)) {
+                          coverPath = cm.href;
+                          break;
+                        }
+                      }
+                    }
+                  }
+
+                  var spineEls = getElemsByLocal(opfDoc, 'itemref');
+                  for (var si = 0; si < spineEls.length; si++) {
+                    var idref = spineEls[si].getAttribute('idref');
+                    if (idref && manifestById[idref] && manifestById[idref].href) {
+                      var ent = findEntry(manifestById[idref].href);
+                      if (ent) spinePaths.push(normZipPath(ent));
+                    }
+                  }
+                }
+
+                // Fallback: all html/xhtml files in ZIP if spine is empty
+                if (!spinePaths.length) {
+                  for (var zn = 0; zn < zip.names.length; zn++) {
+                    if (/\.(xhtml|html|htm)$/i.test(zip.names[zn])) {
+                      spinePaths.push(normZipPath(zip.names[zn]));
+                    }
+                  }
+                  spinePaths.sort();
+                }
+
+                if (!spinePaths.length) {
+                  throw new Error('EPUB içinde okunabilir bölüm (HTML/XHTML) bulunamadı.');
+                }
+
+                // Build chapter index map
+                var chapterIndexMap = {};
+                for (var ci = 0; ci < spinePaths.length; ci++) {
+                  chapterIndexMap[spinePaths[ci].toLowerCase()] = ci + 1;
+                }
+
+                // Parse TOC (EPUB 3 nav or EPUB 2 ncx)
+                var tocProm = Promise.resolve([]);
+                var navEntry = navPath ? findEntry(navPath) : null;
+                var ncxEntry = ncxPath ? findEntry(ncxPath) : null;
+
+                if (navEntry) {
+                  tocProm = zip.getText(navEntry).then(function (navTxt) {
+                    var items = [];
+                    if (!navTxt) return items;
+                    var navDoc = parseXmlSafe(navTxt);
+                    var links = getElemsByLocal(navDoc, 'a');
+                    for (var li = 0; li < links.length; li++) {
+                      var lHref = links[li].getAttribute('href');
+                      var lLabel = (links[li].textContent || '').trim();
+                      if (lHref && lLabel) {
+                        var targetP = resolveRelPath(navPath, lHref).toLowerCase();
+                        var chIdx = chapterIndexMap[targetP];
+                        if (chIdx) items.push({ title: lLabel, page: chIdx });
+                      }
+                    }
+                    return items;
+                  }).catch(function () { return []; });
+                } else if (ncxEntry) {
+                  tocProm = zip.getText(ncxEntry).then(function (ncxTxt) {
+                    var items = [];
+                    if (!ncxTxt) return items;
+                    var ncxDoc = parseXmlSafe(ncxTxt);
+                    var points = getElemsByLocal(ncxDoc, 'navPoint');
+                    for (var pi = 0; pi < points.length; pi++) {
+                      var txtEls = getElemsByLocal(points[pi], 'text');
+                      var cntEls = getElemsByLocal(points[pi], 'content');
+                      var lbl = txtEls.length ? (txtEls[0].textContent || '').trim() : '';
+                      var src = cntEls.length ? (cntEls[0].getAttribute('src') || '') : '';
+                      if (lbl && src) {
+                        var targetP = resolveRelPath(ncxPath, src).toLowerCase();
+                        var chIdx = chapterIndexMap[targetP];
+                        if (chIdx) items.push({ title: lbl, page: chIdx });
+                      }
+                    }
+                    return items;
+                  }).catch(function () { return []; });
+                }
+
+                // Extract cover thumbnail
+                var coverProm = Promise.resolve('');
+                var coverEntry = coverPath ? findEntry(coverPath) : null;
+                if (coverEntry) {
+                  coverProm = zip.getBase64(coverEntry).then(function (b64) {
+                    if (!b64) return '';
+                    return resizeCoverDataUrl('data:' + guessMime(coverPath) + ';base64,' + b64);
+                  }).catch(function () { return ''; });
+                }
+
+                return Promise.all([tocProm, coverProm]).then(function (results) {
+                  var toc = results[0] || [];
+                  var coverDataUrl = results[1] || '';
+                  if (!toc.length) {
+                    for (var t = 0; t < spinePaths.length; t++) {
+                      toc.push({ title: 'Bölüm ' + (t + 1), page: t + 1 });
+                    }
+                  }
+                  return {
+                    zip: zip,
+                    findEntry: findEntry,
+                    title: title,
+                    author: author,
+                    cover: coverDataUrl,
+                    spine: spinePaths,
+                    chapterIndexMap: chapterIndexMap,
+                    toc: toc,
+                    plainTextCache: {}
+                  };
+                });
+              });
+            });
+          });
+        });
+      }
+
+      function resizeCoverDataUrl(dataUrl) {
+        return new Promise(function (resolve) {
+          try {
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var maxW = 240;
+                var scale = Math.min(1, maxW / (img.width || maxW));
+                var c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round((img.width || 160) * scale));
+                c.height = Math.max(1, Math.round((img.height || 240) * scale));
+                var ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                resolve(c.toDataURL('image/jpeg', 0.72));
+              } catch (e2) {
+                resolve(dataUrl.length < 120000 ? dataUrl : '');
+              }
+            };
+            img.onerror = function () { resolve(''); };
+            img.src = dataUrl;
+          } catch (e) {
+            resolve('');
+          }
+        });
+      }
+
+      function highlightTermInElement(rootEl, term) {
+        if (!term || !rootEl) return;
+        var lowerTerm = term.toLowerCase();
+        var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+        var nodes = [];
+        var n;
+        while ((n = walker.nextNode())) {
+          if (n.nodeValue && n.nodeValue.toLowerCase().indexOf(lowerTerm) !== -1) {
+            nodes.push(n);
+          }
+        }
+        for (var i = 0; i < nodes.length; i++) {
+          var tn = nodes[i];
+          var txt = tn.nodeValue;
+          var idx = txt.toLowerCase().indexOf(lowerTerm);
+          if (idx === -1) continue;
+          var frag = document.createDocumentFragment();
+          var pos = 0;
+          while (idx !== -1) {
+            if (idx > pos) frag.appendChild(document.createTextNode(txt.substring(pos, idx)));
+            var mk = document.createElement('mark');
+            mk.className = 'folio-mark';
+            mk.textContent = txt.substring(idx, idx + term.length);
+            frag.appendChild(mk);
+            pos = idx + term.length;
+            idx = txt.toLowerCase().indexOf(lowerTerm, pos);
+          }
+          if (pos < txt.length) frag.appendChild(document.createTextNode(txt.substring(pos)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        }
+      }
+
+      function renderEpubChapter(chapterNum, restoreScroll) {
+        if (!state.epubData) return;
+        var epub = state.epubData;
+        var num = Math.max(1, Math.min(epub.spine.length, chapterNum));
+        state.currentPage = num;
+        state.totalPages = epub.spine.length;
+        updateReaderNavUI();
+
+        var chapPath = epub.spine[num - 1];
+        var entry = epub.findEntry(chapPath);
+        if (!entry) {
+          el.epubArticle.innerHTML = '<p>Bu bölüm okunamadı.</p>';
+          return;
+        }
+
+        setRenderBadge('Bölüm ' + num + ' yükleniyor...');
+        epub.zip.getText(entry).then(function (htmlStr) {
+          var doc = new DOMParser().parseFromString(htmlStr || '', 'text/html');
+          var body = doc && doc.body ? doc.body : null;
+          if (!body) {
+            el.epubArticle.innerHTML = '<p>İçerik boş.</p>';
+            setRenderBadge('');
+            return;
+          }
+
+          // Sanitize unsafe tags & styles
+          var badTags = body.querySelectorAll('script, style, link, iframe, object, embed');
+          for (var b = 0; b < badTags.length; b++) {
+            if (badTags[b].parentNode) badTags[b].parentNode.removeChild(badTags[b]);
+          }
+          var allNodes = body.getElementsByTagName('*');
+          for (var a = 0; a < allNodes.length; a++) {
+            var attrs = allNodes[a].attributes;
+            if (!attrs) continue;
+            for (var k = attrs.length - 1; k >= 0; k--) {
+              if (/^on/i.test(attrs[k].name)) allNodes[a].removeAttribute(attrs[k].name);
+            }
+          }
+
+          // Collect and resolve inline images from ZIP
+          var imgs = body.getElementsByTagName('img');
+          var svgImgs = getElemsByLocal(body, 'image');
+          var imgTasks = [];
+
+          function queueImageNode(imgNode, isSvg) {
+            var rawSrc = isSvg
+              ? (imgNode.getAttribute('href') || imgNode.getAttribute('xlink:href') || '')
+              : (imgNode.getAttribute('src') || '');
+            if (!rawSrc || /^data:|^https?:\/\//i.test(rawSrc)) return;
+            var resPath = resolveRelPath(chapPath, rawSrc);
+            var imgEntry = epub.findEntry(resPath);
+            if (!imgEntry) return;
+            imgTasks.push(epub.zip.getBase64(imgEntry).then(function (b64) {
+              if (!b64) return;
+              var dataUrl = 'data:' + guessMime(resPath) + ';base64,' + b64;
+              if (isSvg) imgNode.setAttribute('href', dataUrl);
+              else imgNode.setAttribute('src', dataUrl);
+            }).catch(function () {}));
+          }
+
+          for (var im = 0; im < imgs.length; im++) queueImageNode(imgs[im], false);
+          for (var si = 0; si < svgImgs.length; si++) queueImageNode(svgImgs[si], true);
+
+          return Promise.all(imgTasks).then(function () {
+            el.epubArticle.innerHTML = body.innerHTML;
+            applyEpubTypography();
+
+            // Bind internal links inside chapter
+            var links = el.epubArticle.getElementsByTagName('a');
+            for (var li = 0; li < links.length; li++) {
+              (function (aEl) {
+                var href = aEl.getAttribute('href');
+                if (!href || /^https?:\/\/|^mailto:/i.test(href)) return;
+                aEl.onclick = function (ev) {
+                  ev.preventDefault();
+                  if (href.charAt(0) === '#') {
+                    var targetEl = document.getElementById(href.substring(1));
+                    if (targetEl && targetEl.scrollIntoView) targetEl.scrollIntoView();
+                    return;
+                  }
+                  var targetP = resolveRelPath(chapPath, href).toLowerCase();
+                  var targetChap = epub.chapterIndexMap[targetP];
+                  if (targetChap) renderEpubChapter(targetChap, false);
+                };
+              })(links[li]);
+            }
+
+            if (state.pendingSearchTerm) {
+              highlightTermInElement(el.epubArticle, state.pendingSearchTerm);
+              var firstMark = el.epubArticle.querySelector('mark.folio-mark');
+              if (firstMark && firstMark.scrollIntoView) {
+                setTimeout(function () { firstMark.scrollIntoView(); }, 50);
+              }
+              state.pendingSearchTerm = '';
+            } else if (restoreScroll && state.currentBook && state.currentBook.scrollRatio > 0) {
+              setTimeout(function () {
+                var maxSc = Math.max(0, el.epubContainer.scrollHeight - el.epubContainer.clientHeight);
+                el.epubContainer.scrollTop = Math.round(maxSc * state.currentBook.scrollRatio);
+              }, 30);
+            } else {
+              el.epubContainer.scrollTop = 0;
+            }
+
+            if (state.currentBook) {
+              state.currentBook.currentPage = num;
+              state.currentBook.totalPages = epub.spine.length;
+              state.currentBook.lastRead = Date.now();
+              state.currentBook.updatedAt = Date.now();
+              persistAllMeta();
+              if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+            }
+
+            renderBookmarksPanel();
+            renderNotesPanel();
+            setRenderBadge('');
+          });
+        }).catch(function (err) {
+          setRenderBadge('');
+          el.epubArticle.innerHTML = '<p>Bölüm açılırken hata oluştu: ' + (err && err.message ? err.message : '') + '</p>';
+        });
+      }
+
+      // ---------------------------------------------------------------------
+      // 12. PDF.JS READER ENGINE (1 GB RAM GUARDS FOR iPAD MINI 2)
+      // ---------------------------------------------------------------------
+      function cancelActivePdfRenders() {
+        for (var i = 0; i < state.renderTasks.length; i++) {
+          try { state.renderTasks[i].cancel(); } catch (e) {}
+        }
+        state.renderTasks = [];
+      }
+
+      function clearCanvas(canvas) {
+        try {
+          var ctx = canvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.width = 0;
+          canvas.height = 0;
+          canvas.style.width = '0px';
+          canvas.style.height = '0px';
+        } catch (e) {}
+      }
+
+      function openPdfDocument(pdfjsLib, arrayBuffer, disableWorker) {
+        return new Promise(function (resolve, reject) {
+          var dataCopy = new Uint8Array(arrayBuffer.slice(0));
+          var task = pdfjsLib.getDocument({
+            data: dataCopy,
+            cMapUrl: activePdfCmapUrl || undefined,
+            cMapPacked: !!activePdfCmapUrl,
+            disableWorker: !!disableWorker
+          });
+          task.onPassword = function (updatePassword, reason) {
+            el.passwordModalDesc.textContent = (reason === 2)
+              ? 'Şifre yanlış. Lütfen tekrar deneyin.'
+              : 'Bu PDF dosyasını açmak için şifreyi girin.';
+            el.pdfPasswordInput.value = '';
+            el.passwordModal.style.display = 'flex';
+            state.pendingPasswordCb = updatePassword;
+            setTimeout(function () { try { el.pdfPasswordInput.focus(); } catch (e) {} }, 50);
+          };
+          task.promise.then(resolve).catch(function (err) {
+            if (!disableWorker && err && err.name !== 'PasswordException') {
+              openPdfDocument(pdfjsLib, arrayBuffer, true).then(resolve).catch(reject);
+            } else {
+              reject(err);
+            }
+          });
+        });
+      }
+
+      function generatePdfCover(pdfDoc) {
+        return pdfDoc.getPage(1).then(function (page) {
+          var vp0 = page.getViewport({ scale: 1 });
+          var scale = Math.min(1, 240 / (vp0.width || 240));
+          var vp = page.getViewport({ scale: scale });
+          var c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(vp.width));
+          c.height = Math.max(1, Math.round(vp.height));
+          var ctx = c.getContext('2d');
+          return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+            var url = '';
+            try { url = c.toDataURL('image/jpeg', 0.72); } catch (e) {}
+            c.width = 0;
+            c.height = 0;
+            return url;
+          });
+        }).catch(function () { return ''; });
+      }
+
+      function getSpreadPages(pageNum) {
+        var total = state.totalPages || 1;
+        if (state.layout !== 'spread' || total <= 1) return [pageNum];
+        if (state.coverPage) {
+          if (pageNum === 1) return [1];
+          var left = (pageNum % 2 === 0) ? pageNum : pageNum - 1;
+          return left + 1 <= total ? [left, left + 1] : [left];
+        } else {
+          var left2 = (pageNum % 2 === 1) ? pageNum : pageNum - 1;
+          return left2 + 1 <= total ? [left2, left2 + 1] : [left2];
+        }
+      }
+
+      function renderPdfPages(pageNum) {
+        if (!state.pdfDoc) return;
+        cancelActivePdfRenders();
+        var myId = ++state.renderId;
+        var num = Math.max(1, Math.min(state.totalPages, pageNum));
+        var pages = getSpreadPages(num);
+        state.currentPage = pages[0];
+        updateReaderNavUI();
+
+        var isSpread = pages.length === 2;
+        el.slot2.style.display = isSpread ? 'block' : 'none';
+        if (!isSpread) clearCanvas(el.canvas2);
+
+        setRenderBadge('Sayfa ' + pages[0] + ' çiziliyor...');
+
+        var stageW = Math.max(260, (el.readerStage.clientWidth || window.innerWidth) - (isSpread ? 44 : 28));
+        var stageH = Math.max(260, (el.readerStage.clientHeight || (window.innerHeight - 120)) - 36);
+        var dprCap = isSpread ? 1.25 : 1.75;
+        var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+
+        function drawOne(pNum, canvas) {
+          return state.pdfDoc.getPage(pNum).then(function (page) {
+            if (myId !== state.renderId) return;
+            var baseVp = page.getViewport({ scale: 1 });
+            var scale = state.zoomScale;
+            if (state.zoomMode === 'fitWidth') {
+              scale = (isSpread ? (stageW / 2) : stageW) / baseVp.width;
+            } else if (state.zoomMode === 'fitPage') {
+              var sw = (isSpread ? (stageW / 2) : stageW) / baseVp.width;
+              var sh = stageH / baseVp.height;
+              scale = Math.min(sw, sh);
+            }
+            scale = Math.max(0.35, Math.min(3.5, scale));
+            var cssVp = page.getViewport({ scale: scale });
+            var renVp = page.getViewport({ scale: scale * dpr });
+
+            canvas.width = Math.max(1, Math.floor(renVp.width));
+            canvas.height = Math.max(1, Math.floor(renVp.height));
+            canvas.style.width = Math.floor(cssVp.width) + 'px';
+            canvas.style.height = Math.floor(cssVp.height) + 'px';
+
+            var ctx = canvas.getContext('2d');
+            var rTask = page.render({ canvasContext: ctx, viewport: renVp });
+            state.renderTasks.push(rTask);
+            return rTask.promise;
+          });
+        }
+
+        var prom = drawOne(pages[0], el.canvas1);
+        if (isSpread) {
+          prom = prom.then(function () {
+            if (myId !== state.renderId) return;
+            return drawOne(pages[1], el.canvas2);
+          });
+        }
+
+        prom.then(function () {
+          if (myId !== state.renderId) return;
+          setRenderBadge('');
+          el.readerStage.scrollTop = 0;
+          if (state.currentBook) {
+            state.currentBook.currentPage = state.currentPage;
+            state.currentBook.totalPages = state.totalPages;
+            state.currentBook.lastRead = Date.now();
+            state.currentBook.updatedAt = Date.now();
+            persistAllMeta();
+            if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+          }
+          renderBookmarksPanel();
+          renderNotesPanel();
+        }).catch(function (err) {
+          if (myId !== state.renderId) return;
+          setRenderBadge('');
+          if (err && err.name === 'RenderingCancelledException') return;
+        });
+      }
+
+      function loadPdfOutline() {
+        el.panelOutline.innerHTML = '<div class="sidebar-empty">İçindekiler bulunamadı.</div>';
+        if (!state.pdfDoc || !state.pdfDoc.getOutline) return;
+        state.pdfDoc.getOutline().then(function (outline) {
+          if (!outline || !outline.length) return;
+          el.panelOutline.innerHTML = '';
+          function appendItems(items, depth) {
+            for (var i = 0; i < items.length; i++) {
+              (function (it) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sidebar-item';
+                btn.style.width = '100%';
+                btn.style.textAlign = 'left';
+                btn.style.paddingLeft = (10 + depth * 12) + 'px';
+                btn.textContent = it.title || 'Bölüm';
+                btn.onclick = function () {
+                  if (!it.dest || !state.pdfDoc) return;
+                  var destProm = (typeof it.dest === 'string') ? state.pdfDoc.getDestination(it.dest) : Promise.resolve(it.dest);
+                  destProm.then(function (destArr) {
+                    if (destArr && destArr[0]) {
+                      return state.pdfDoc.getPageIndex(destArr[0]).then(function (idx) {
+                        goToLocation(idx + 1);
+                      });
+                    }
+                  }).catch(function () {});
+                };
+                el.panelOutline.appendChild(btn);
+                if (it.items && it.items.length) appendItems(it.items, depth + 1);
+              })(items[i]);
+            }
+          }
+          appendItems(outline, 0);
+        }).catch(function () {});
+      }
+
+      function loadEpubOutline() {
+        el.panelOutline.innerHTML = '<div class="sidebar-empty">İçindekiler bulunamadı.</div>';
+        if (!state.epubData || !state.epubData.toc || !state.epubData.toc.length) return;
+        el.panelOutline.innerHTML = '';
+        for (var i = 0; i < state.epubData.toc.length; i++) {
+          (function (it) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sidebar-item';
+            btn.style.width = '100%';
+            btn.style.textAlign = 'left';
+            btn.textContent = it.title;
+            btn.onclick = function () {
+              goToLocation(it.page);
+              if (window.innerWidth <= 760) toggleSidebar(false);
+            };
+            el.panelOutline.appendChild(btn);
+          })(state.epubData.toc[i]);
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // 13. OPENING FILES (LOCAL PICKER, DRAG & DROP, LIBRARY, CLOUD)
+      // ---------------------------------------------------------------------
+      function detectBookFormat(fileName, arrayBuffer) {
+        var bytes = new Uint8Array(arrayBuffer.slice(0, 8));
+        var isPdfMagic = bytes.length >= 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
+        var isZipMagic = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4B && (bytes[2] === 0x03 || bytes[2] === 0x05);
+        if (isPdfMagic) return 'pdf';
+        if (isZipMagic) return 'epub';
+        if (/\.pdf$/i.test(fileName || '')) return 'pdf';
+        if (/\.epub$/i.test(fileName || '')) return 'epub';
+        return '';
+      }
+
+      function handlePickedFile(file) {
+        if (!file) return;
+        hideError();
+        showCloudProgress('Kitap Hazırlanıyor', file.name, 20);
+
+        var reader = new FileReader();
+        reader.onload = function () {
+          var buf = reader.result;
+          if (!buf || !buf.byteLength) {
+            hideCloudProgress();
+            showError('Dosya Okunamadı', 'Seçilen dosya boş görünüyor.');
+            return;
+          }
+          var fmt = detectBookFormat(file.name, buf);
+          if (!fmt) {
+            hideCloudProgress();
+            showError('Desteklenmeyen Dosya', 'Lütfen geçerli bir PDF veya EPUB dosyası seçin.');
+            return;
+          }
+
+          var targetFolderId = (state.view === 'folder' && state.activeFolderId !== '__all__' && state.activeFolderId !== '__unfiled__')
+            ? state.activeFolderId
+            : null;
+          var cleanTitle = (file.name || 'Kitap').replace(/\.(pdf|epub)$/i, '').replace(/_/g, ' ').trim();
+          var bookId = 'bk_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+          var newBook = {
+            id: bookId,
+            title: cleanTitle,
+            author: '',
+            format: fmt,
+            folderId: targetFolderId,
+            storagePath: null,
+            githubSha: '',
+            fileSize: buf.byteLength,
+            cover: '',
+            currentPage: 1,
+            totalPages: 1,
+            scrollRatio: 0,
+            readingSeconds: 0,
+            lastRead: Date.now(),
+            updatedAt: Date.now()
+          };
+
+          dbSaveFile(bookId, buf, function () {
+            state.books.push(newBook);
+            persistAllMeta();
+            hideCloudProgress();
+            openBookWithBuffer(newBook, buf, state.view === 'folder' ? 'folder' : 'home');
+
+            if (CloudSync.isConnected()) {
+              CloudSync.uploadBookFile(newBook, buf).catch(function () {});
+            }
+          });
+        };
+        reader.onerror = function () {
+          hideCloudProgress();
+          showError('Dosya Okuma Hatası', 'Dosya cihazdan okunamadı.');
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function openBookById(bookId, fromView) {
+        var book = getBookById(bookId);
+        if (!book) return;
+        hideError();
+        dbGetFile(bookId, function (buf) {
+          if (buf) {
+            openBookWithBuffer(book, buf, fromView || 'home');
+          } else if (book.storagePath && CloudSync.isConnected()) {
+            showCloudProgress('GitHub\'dan İndiriliyor', book.title, 10);
+            CloudSync.downloadBookFile(book, function (loaded, total) {
+              var pct = total > 0 ? Math.round((loaded / total) * 100) : 50;
+              showCloudProgress('GitHub\'dan İndiriliyor', book.title + ' \u2022 %' + pct, pct);
+            }).then(function (downloadedBuf) {
+              dbSaveFile(book.id, downloadedBuf, function () {
+                hideCloudProgress();
+                openBookWithBuffer(book, downloadedBuf, fromView || 'home');
+              });
+            }).catch(function (err) {
+              hideCloudProgress();
+              showError('İndirme Hatası', (err && err.message) ? err.message : 'Kitap GitHub\'dan indirilemedi.');
+            });
+          } else {
+            showError('Dosya Bulunamadı', 'Bu kitabın dosyası bu cihazda önbellekte değil. GitHub\'a bağlanarak indirebilirsiniz.');
+          }
+        });
+      }
+
+      function openBookWithBuffer(book, arrayBuffer, fromView) {
+        cancelActivePdfRenders();
+        clearCanvas(el.canvas1);
+        clearCanvas(el.canvas2);
+        state.pdfDoc = null;
+        state.epubData = null;
+        state.currentBook = book;
+        state.returnView = fromView || 'home';
+        state.zenMode = false;
+        el.readerView.classList.remove('zen');
+        el.readerBookTitle.textContent = book.title || 'Kitap';
+        el.searchResults.innerHTML = '';
+        el.searchStatus.textContent = '';
+
+        var fmt = book.format || detectBookFormat(book.title, arrayBuffer) || 'pdf';
+        book.format = fmt;
+        switchView('reader');
+        markActivity();
+
+        if (fmt === 'epub') {
+          el.readerStage.style.display = 'none';
+          el.epubContainer.style.display = 'block';
+          el.pdfSettingsGroup.style.display = 'none';
+          el.pdfInvertRow.style.display = 'none';
+          el.epubSettingsGroup.style.display = 'block';
+          setRenderBadge('EPUB açılıyor...');
+
+          parseEpubBuffer(arrayBuffer, book.title).then(function (epub) {
+            state.epubData = epub;
+            if (epub.title && (!book.title || book.title === 'Kitap')) book.title = epub.title;
+            if (epub.author && !book.author) book.author = epub.author;
+            if (epub.cover && !book.cover) book.cover = epub.cover;
+            book.totalPages = epub.spine.length;
+            el.readerBookTitle.textContent = book.title;
+            persistAllMeta();
+            if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+            loadEpubOutline();
+            renderEpubChapter(book.currentPage || 1, true);
+          }).catch(function (err) {
+            setRenderBadge('');
+            switchView(state.returnView);
+            showError('EPUB Açılamadı', (err && err.message) ? err.message : 'EPUB dosyası okunurken hata oluştu.');
+          });
+        } else {
+          el.epubContainer.style.display = 'none';
+          el.readerStage.style.display = 'flex';
+          el.pdfSettingsGroup.style.display = 'block';
+          el.pdfInvertRow.style.display = 'flex';
+          el.epubSettingsGroup.style.display = 'none';
+          setRenderBadge('PDF hazırlanıyor...');
+
+          ensurePdfJs().then(function (pdfjsLib) {
+            return openPdfDocument(pdfjsLib, arrayBuffer, false);
+          }).then(function (pdfDoc) {
+            state.pdfDoc = pdfDoc;
+            state.totalPages = pdfDoc.numPages || 1;
+            book.totalPages = state.totalPages;
+            loadPdfOutline();
+            renderPdfPages(book.currentPage || 1);
+
+            if (!book.cover) {
+              generatePdfCover(pdfDoc).then(function (cov) {
+                if (cov) {
+                  book.cover = cov;
+                  persistAllMeta();
+                  if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+                }
+              });
+            }
+          }).catch(function (err) {
+            setRenderBadge('');
+            switchView(state.returnView);
+            showError('PDF Açılamadı', (err && err.message) ? err.message : 'PDF dosyası okunurken hata oluştu.');
+          });
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // 14. READER NAVIGATION, BOOKMARKS, NOTES & SEARCH
+      // ---------------------------------------------------------------------
+      function updateReaderNavUI() {
+        el.pageJumpInput.value = state.currentPage;
+        el.pageJumpInput.max = state.totalPages;
+        el.pageTotalLabel.textContent = '/ ' + state.totalPages;
+        el.pageScrubber.min = 1;
+        el.pageScrubber.max = Math.max(1, state.totalPages);
+        el.pageScrubber.value = state.currentPage;
+
+        if (state.currentBook && state.currentBook.format === 'epub') {
+          el.epubPrevChapBtn.disabled = state.currentPage <= 1;
+          el.epubNextChapBtn.disabled = state.currentPage >= state.totalPages;
+        }
+        updateQuickBookmarkIcon();
+        updateTimeDisplays();
+      }
+
+      function goToLocation(num) {
+        var target = Math.max(1, Math.min(state.totalPages, parseInt(num, 10) || 1));
+        if (state.currentBook && state.currentBook.format === 'epub') {
+          renderEpubChapter(target, false);
+        } else {
+          renderPdfPages(target);
+        }
+      }
+
+      function stepPage(dir) {
+        if (!state.currentBook) return;
+        if (state.currentBook.format === 'epub') {
+          goToLocation(state.currentPage + dir);
+          return;
+        }
+        var pages = getSpreadPages(state.currentPage);
+        if (dir > 0) {
+          var next = pages[pages.length - 1] + 1;
+          if (next <= state.totalPages) goToLocation(next);
+        } else {
+          var prev = pages[0] - 1;
+          if (prev >= 1) goToLocation(prev);
+        }
+      }
+
+      function toggleSidebar(force) {
+        state.sidebarOpen = (force !== undefined) ? !!force : !state.sidebarOpen;
+        el.sidebar.style.display = state.sidebarOpen ? 'flex' : 'none';
+        if (state.pdfDoc && state.view === 'reader' && state.zoomMode !== 'custom') {
+          setTimeout(function () { renderPdfPages(state.currentPage); }, 60);
+        }
+      }
+
+      function setSidebarTab(tabName) {
+        state.sidebarTab = tabName;
+        var tabs = document.querySelectorAll('.sidebar-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].getAttribute('data-tab') === tabName) tabs[i].classList.add('active');
+          else tabs[i].classList.remove('active');
+        }
+        el.panelOutline.classList.toggle('active', tabName === 'outline');
+        el.panelBookmarks.classList.toggle('active', tabName === 'bookmarks');
+        el.panelNotes.classList.toggle('active', tabName === 'notes');
+        el.panelSearch.classList.toggle('active', tabName === 'search');
+      }
+
+      function updateQuickBookmarkIcon() {
+        if (!state.currentBook) return;
+        var list = state.bookmarks[state.currentBook.id] || [];
+        var found = false;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].page === state.currentPage) { found = true; break; }
+        }
+        el.quickBookmarkBtn.style.color = found ? 'var(--accent)' : '';
+      }
+
+      function renderBookmarksPanel() {
+        if (!state.currentBook) return;
+        var list = state.bookmarks[state.currentBook.id] || [];
+        var unit = state.currentBook.format === 'epub' ? 'Bölüm ' : 'Sayfa ';
+        el.bookmarksList.innerHTML = '';
+        if (!list.length) {
+          el.bookmarksList.innerHTML = '<div class="sidebar-empty">Henüz yer imi yok.</div>';
+          updateQuickBookmarkIcon();
+          return;
+        }
+        for (var i = 0; i < list.length; i++) {
+          (function (bm, idx) {
+            var item = document.createElement('div');
+            item.className = 'sidebar-item sidebar-item-row';
+            var left = document.createElement('button');
+            left.type = 'button';
+            left.style.textAlign = 'left';
+            left.style.flex = '1';
+            left.innerHTML = '<strong>' + unit + bm.page + '</strong>' + (bm.label ? '<div style="font-size:12px;color:var(--text-muted);"></div>' : '');
+            if (bm.label) left.querySelector('div').textContent = bm.label;
+            left.onclick = function () { goToLocation(bm.page); };
+
+            var rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'btn btn-ghost btn-sm';
+            rm.style.color = 'var(--danger)';
+            rm.textContent = 'Sil';
+            rm.onclick = function () {
+              list.splice(idx, 1);
+              state.bookmarks[state.currentBook.id] = list;
+              state.currentBook.updatedAt = Date.now();
+              persistAllMeta();
+              if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+              renderBookmarksPanel();
+            };
+
+            item.appendChild(left);
+            item.appendChild(rm);
+            el.bookmarksList.appendChild(item);
+          })(list[i], i);
+        }
+        updateQuickBookmarkIcon();
+      }
+
+      function addBookmark(customLabel) {
+        if (!state.currentBook) return;
+        var bid = state.currentBook.id;
+        if (!state.bookmarks[bid]) state.bookmarks[bid] = [];
+        state.bookmarks[bid].push({
+          page: state.currentPage,
+          label: (customLabel || '').trim(),
+          createdAt: Date.now()
+        });
+        state.bookmarks[bid].sort(function (a, b) { return a.page - b.page; });
+        state.currentBook.updatedAt = Date.now();
+        persistAllMeta();
+        if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+        renderBookmarksPanel();
+      }
+
+      function renderNotesPanel() {
+        if (!state.currentBook) return;
+        var list = state.notes[state.currentBook.id] || [];
+        var onlyCur = el.filterCurrentNotesCheck.checked;
+        var unit = state.currentBook.format === 'epub' ? 'Bölüm ' : 'Sayfa ';
+        el.notesList.innerHTML = '';
+
+        var shown = 0;
+        for (var i = 0; i < list.length; i++) {
+          (function (nt, idx) {
+            if (onlyCur && nt.page !== state.currentPage) return;
+            shown++;
+            var item = document.createElement('div');
+            item.className = 'sidebar-item';
+            var head = document.createElement('div');
+            head.className = 'sidebar-item-row';
+            head.style.marginBottom = '4px';
+
+            var jump = document.createElement('button');
+            jump.type = 'button';
+            jump.style.fontWeight = '700';
+            jump.style.color = 'var(--accent)';
+            jump.textContent = unit + nt.page;
+            jump.onclick = function () { goToLocation(nt.page); };
+
+            var rm = document.createElement('button');
+            rm.type = 'button';
+            rm.style.fontSize = '12px';
+            rm.style.color = 'var(--danger)';
+            rm.textContent = 'Sil';
+            rm.onclick = function () {
+              list.splice(idx, 1);
+              state.notes[state.currentBook.id] = list;
+              state.currentBook.updatedAt = Date.now();
+              persistAllMeta();
+              if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+              renderNotesPanel();
+            };
+
+            head.appendChild(jump);
+            head.appendChild(rm);
+            var body = document.createElement('div');
+            body.style.whiteSpace = 'pre-wrap';
+            body.textContent = nt.text;
+            item.appendChild(head);
+            item.appendChild(body);
+            el.notesList.appendChild(item);
+          })(list[i], i);
+        }
+        if (!shown) {
+          el.notesList.innerHTML = '<div class="sidebar-empty">Henüz not eklenmedi.</div>';
+        }
+      }
+
+      function exportNotesMarkdown() {
+        if (!state.currentBook) return;
+        var list = state.notes[state.currentBook.id] || [];
+        if (!list.length) {
+          showError('Not Yok', 'Dışa aktarılacak not bulunamadı.');
+          return;
+        }
+        var unit = state.currentBook.format === 'epub' ? 'Bölüm ' : 'Sayfa ';
+        var lines = ['# ' + state.currentBook.title + ' - Notlar', ''];
+        for (var i = 0; i < list.length; i++) {
+          lines.push('## ' + unit + list[i].page);
+          lines.push(list[i].text);
+          lines.push('');
+        }
+        var blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = (state.currentBook.title || 'notlar').replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ _-]/g, '') + '.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      var searchRunId = 0;
+
+      function runBookSearch() {
+        var q = (el.searchInput.value || '').trim();
+        var myRun = ++searchRunId;
+        el.searchResults.innerHTML = '';
+        if (!q || !state.currentBook) {
+          el.searchStatus.textContent = '';
+          return;
+        }
+        var book = state.currentBook;
+        var lowerQ = q.toLowerCase();
+        var results = [];
+        var unit = book.format === 'epub' ? 'Bölüm ' : 'Sayfa ';
+        el.searchStatus.textContent = 'Aranıyor...';
+
+        function makeSnippet(txt, pos) {
+          var start = Math.max(0, pos - 40);
+          return (start > 0 ? '...' : '') + txt.substring(start, Math.min(txt.length, pos + q.length + 60)) + '...';
+        }
+
+        function appendResult(pageNum, snippet) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sidebar-item';
+          btn.style.width = '100%';
+          btn.style.textAlign = 'left';
+          btn.innerHTML = '<strong style="color:var(--accent);">' + unit + pageNum + '</strong><div style="font-size:12px;color:var(--text-muted);margin-top:2px;"></div>';
+          btn.querySelector('div').textContent = snippet;
+          btn.onclick = function () {
+            if (book.format === 'epub') state.pendingSearchTerm = q;
+            goToLocation(pageNum);
+            if (window.innerWidth <= 760) toggleSidebar(false);
+          };
+          el.searchResults.appendChild(btn);
+        }
+
+        function isStale() {
+          return myRun !== searchRunId || state.currentBook !== book;
+        }
+
+        function finish() {
+          if (isStale()) return;
+          el.searchStatus.textContent = results.length ? (results.length + ' sonuç bulundu.') : 'Sonuç bulunamadı.';
+        }
+
+        if (book.format === 'epub' && state.epubData) {
+          var epub = state.epubData;
+          var cIdx = 0;
+          var nextChap = function () {
+            if (isStale()) return;
+            if (cIdx >= epub.spine.length) { finish(); return; }
+            var cNum = cIdx + 1;
+            var cPath = epub.spine[cIdx++];
+            el.searchStatus.textContent = 'Aranıyor... (' + cNum + '/' + epub.spine.length + ')';
+            var cached = epub.plainTextCache[cPath];
+            var p;
+            if (cached !== undefined) {
+              p = Promise.resolve(cached);
+            } else {
+              var entry = epub.findEntry(cPath);
+              p = entry ? epub.zip.getText(entry).then(function (html) {
+                var d = new DOMParser().parseFromString(html || '', 'text/html');
+                var txt = d && d.body ? (d.body.textContent || '') : '';
+                txt = txt.replace(/\s+/g, ' ').trim();
+                epub.plainTextCache[cPath] = txt;
+                return txt;
+              }) : Promise.resolve('');
+            }
+            p.catch(function () { return ''; }).then(function (txt) {
+              if (isStale()) return;
+              var pos = String(txt || '').toLowerCase().indexOf(lowerQ);
+              if (pos !== -1) {
+                var snip = makeSnippet(txt, pos);
+                results.push({ page: cNum, snippet: snip });
+                appendResult(cNum, snip);
+              }
+              nextChap();
+            });
+          };
+          nextChap();
+        } else if (state.pdfDoc) {
+          var pdfDoc = state.pdfDoc;
+          var pIdx = 1;
+          var total = state.totalPages;
+          var nextPdfPage = function () {
+            if (isStale() || state.pdfDoc !== pdfDoc) return;
+            if (pIdx > total) { finish(); return; }
+            var curP = pIdx++;
+            if (curP % 5 === 1) el.searchStatus.textContent = 'Aranıyor... (' + curP + '/' + total + ')';
+            pdfDoc.getPage(curP).then(function (page) {
+              return page.getTextContent();
+            }).then(function (tc) {
+              if (isStale()) return;
+              var parts = [];
+              for (var k = 0; k < tc.items.length; k++) parts.push(tc.items[k].str || '');
+              var txt = parts.join(' ').replace(/\s+/g, ' ');
+              var pos = txt.toLowerCase().indexOf(lowerQ);
+              if (pos !== -1) {
+                var snip = makeSnippet(txt, pos);
+                results.push({ page: curP, snippet: snip });
+                appendResult(curP, snip);
+              }
+            }).catch(function () {}).then(function () {
+              nextPdfPage();
+            });
+          };
+          nextPdfPage();
+        } else {
+          el.searchStatus.textContent = 'Kitap henüz yüklenmedi.';
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // 15. READER HELPERS (ZOOM, ZEN, LAYOUT, LEAVING THE READER)
+      // ---------------------------------------------------------------------
+      function updateZoomLabel() {
+        if (state.zoomMode === 'fitWidth') el.zoomLabel.textContent = 'Genişlik';
+        else if (state.zoomMode === 'fitPage') el.zoomLabel.textContent = 'Sayfa';
+        else el.zoomLabel.textContent = '%' + Math.round((state.zoomScale || 1) * 100);
+      }
+
+      function rerenderPdfIfOpen(delay) {
+        if (!state.pdfDoc || state.view !== 'reader') return;
+        setTimeout(function () {
+          if (state.pdfDoc && state.view === 'reader') renderPdfPages(state.currentPage);
+        }, delay || 0);
+      }
+
+      function changeZoom(factor) {
+        if (!state.pdfDoc) return;
+        state.pdfDoc.getPage(state.currentPage).then(function (page) {
+          var baseW = page.getViewport({ scale: 1 }).width || 1;
+          var shownW = parseFloat(el.canvas1.style.width) || 0;
+          return shownW > 0 ? (shownW / baseW) : (state.zoomScale || 1);
+        }).catch(function () {
+          return state.zoomScale || 1;
+        }).then(function (curScale) {
+          state.zoomMode = 'custom';
+          state.zoomScale = Math.max(0.35, Math.min(3.5, curScale * factor));
+          updateZoomLabel();
+          renderPdfPages(state.currentPage);
+        });
+      }
+
+      function setZoomMode(mode) {
+        state.zoomMode = mode;
+        updateZoomLabel();
+        rerenderPdfIfOpen(0);
+      }
+
+      function syncLayoutButtons() {
+        if (state.layout === 'spread') {
+          el.layoutSpreadBtn.classList.add('active');
+          el.layoutSingleBtn.classList.remove('active');
+        } else {
+          el.layoutSingleBtn.classList.add('active');
+          el.layoutSpreadBtn.classList.remove('active');
+        }
+        el.coverPageCheck.checked = state.coverPage;
+      }
+
+      function setLayout(layout) {
+        state.layout = (layout === 'spread') ? 'spread' : 'single';
+        safeSetLS('folio_v2_layout', state.layout);
+        syncLayoutButtons();
+        rerenderPdfIfOpen(0);
+      }
+
+      function setZen(on) {
+        state.zenMode = !!on;
+        if (state.zenMode) {
+          el.readerView.classList.add('zen');
+          el.settingsPopover.style.display = 'none';
+        } else {
+          el.readerView.classList.remove('zen');
+        }
+        if (state.zoomMode !== 'custom') rerenderPdfIfOpen(60);
+      }
+
+      function closeSettingsPopover() {
+        el.settingsPopover.style.display = 'none';
+      }
+
+      function leaveReader() {
+        if (state.currentBook) {
+          state.currentBook.updatedAt = Date.now();
+          persistAllMeta();
+          if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+        }
+        searchRunId++;
+        cancelActivePdfRenders();
+        clearCanvas(el.canvas1);
+        clearCanvas(el.canvas2);
+        if (state.pdfDoc && state.pdfDoc.destroy) {
+          try { state.pdfDoc.destroy(); } catch (e) {}
+        }
+        state.pdfDoc = null;
+        state.epubData = null;
+        state.currentBook = null;
+        state.pendingSearchTerm = '';
+        el.epubArticle.innerHTML = '';
+        el.searchResults.innerHTML = '';
+        el.searchStatus.textContent = '';
+        setRenderBadge('');
+        setZen(false);
+        closeSettingsPopover();
+        switchView(state.returnView === 'folder' ? 'folder' : 'home');
+      }
+
+      function toggleQuickBookmark() {
+        if (!state.currentBook) return;
+        var bid = state.currentBook.id;
+        var list = state.bookmarks[bid] || [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].page === state.currentPage) {
+            list.splice(i, 1);
+            state.bookmarks[bid] = list;
+            state.currentBook.updatedAt = Date.now();
+            persistAllMeta();
+            if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+            renderBookmarksPanel();
+            return;
+          }
+        }
+        addBookmark('');
+      }
+
+      function addNoteFromInput() {
+        if (!state.currentBook) return;
+        var text = (el.noteInput.value || '').trim();
+        if (!text) return;
+        var bid = state.currentBook.id;
+        if (!state.notes[bid]) state.notes[bid] = [];
+        state.notes[bid].push({
+          page: state.currentPage,
+          text: text,
+          createdAt: Date.now()
+        });
+        state.notes[bid].sort(function (a, b) { return a.page - b.page; });
+        state.currentBook.updatedAt = Date.now();
+        persistAllMeta();
+        if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+        el.noteInput.value = '';
+        renderNotesPanel();
+      }
+
+      function isTypingTarget(target) {
+        if (!target) return false;
+        var tag = (target.tagName || '').toLowerCase();
+        return tag === 'input' || tag === 'textarea' || tag === 'select' || !!target.isContentEditable;
+      }
+
+      function isAnyModalOpen() {
+        var ids = ['cloudModal', 'folderModal', 'moveModal', 'confirmModal', 'passwordModal'];
+        for (var i = 0; i < ids.length; i++) {
+          var m = document.getElementById(ids[i]);
+          if (m && m.style.display === 'flex') return true;
+        }
+        return false;
+      }
+
+      function closeAllModals() {
+        el.cloudModal.style.display = 'none';
+        el.folderModal.style.display = 'none';
+        el.moveModal.style.display = 'none';
+        el.confirmModal.style.display = 'none';
+        state.confirmCallback = null;
+        if (el.passwordModal.style.display === 'flex') cancelPdfPassword();
+      }
+
+      function cancelPdfPassword() {
+        el.passwordModal.style.display = 'none';
+        state.pendingPasswordCb = null;
+        setRenderBadge('');
+        if (state.view === 'reader') {
+          state.currentBook = null;
+          switchView(state.returnView === 'folder' ? 'folder' : 'home');
+          showError('PDF Açılmadı', 'Şifre girilmediği için PDF açılmadı.');
+        }
+      }
+
+      function submitPdfPassword() {
+        var cb = state.pendingPasswordCb;
+        var pw = el.pdfPasswordInput.value || '';
+        el.passwordModal.style.display = 'none';
+        el.pdfPasswordInput.value = '';
+        state.pendingPasswordCb = null;
+        if (cb) {
+          try { cb(pw); } catch (e) {}
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // 16. EVENT BINDINGS
+      // ---------------------------------------------------------------------
+      // File picker
+      el.fileInput.onchange = function () {
+        var files = el.fileInput.files;
+        if (files && files.length) handlePickedFile(files[0]);
+        try { el.fileInput.value = ''; } catch (e) {}
+      };
+
+      // Drag & Drop (desktop)
+      var dragDepth = 0;
+      function dragHasFiles(ev) {
+        var dt = ev.dataTransfer;
+        if (!dt || !dt.types) return false;
+        for (var i = 0; i < dt.types.length; i++) {
+          if (dt.types[i] === 'Files') return true;
+        }
+        return false;
+      }
+      document.addEventListener('dragenter', function (ev) {
+        if (!dragHasFiles(ev)) return;
+        ev.preventDefault();
+        dragDepth++;
+        el.dragOverlay.style.display = 'flex';
+      }, false);
+      document.addEventListener('dragover', function (ev) {
+        if (!dragHasFiles(ev)) return;
+        ev.preventDefault();
+        try { ev.dataTransfer.dropEffect = 'copy'; } catch (e) {}
+      }, false);
+      document.addEventListener('dragleave', function (ev) {
+        if (!dragHasFiles(ev)) return;
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (!dragDepth) el.dragOverlay.style.display = 'none';
+      }, false);
+      document.addEventListener('drop', function (ev) {
+        if (!dragHasFiles(ev)) return;
+        ev.preventDefault();
+        dragDepth = 0;
+        el.dragOverlay.style.display = 'none';
+        var files = ev.dataTransfer.files;
+        if (files && files.length) handlePickedFile(files[0]);
+      }, false);
+
+      // Theme buttons (header + reader popover)
+      (function () {
+        var themeBtns = document.querySelectorAll('[data-set-theme]');
+        for (var i = 0; i < themeBtns.length; i++) {
+          themeBtns[i].onclick = function (ev) {
+            ev.stopPropagation();
+            applyTheme(this.getAttribute('data-set-theme'));
+          };
+        }
+      })();
+
+      el.closeErrorBtn.onclick = hideError;
+
+      // Cloud Modal
       el.cloudStatusBtn.onclick = function () {
         showCloudMsg('', false);
         updateCloudModalUI();
@@ -3024,34 +6062,55 @@
           showCloudMsg('Lütfen kullanıcı adı, repo adı ve token alanlarını doldurun.', false);
           return;
         }
+        el.cloudConnectBtn.disabled = true;
         showCloudMsg('GitHub deposu doğrulanıyor...', true);
         CloudSync.connect(owner, repo, token).then(function () {
           el.cloudTokenInput.value = '';
           showCloudMsg('Bağlantı doğrulandı! Veriler eşitleniyor...', true);
           return CloudSync.syncAll();
         }).then(function () {
+          el.cloudConnectBtn.disabled = false;
           updateCloudModalUI();
           showCloudMsg('GitHub bağlantısı aktif ve veriler eşitlendi.', true);
         }).catch(function (err) {
+          el.cloudConnectBtn.disabled = false;
+          updateCloudModalUI();
           showCloudMsg((err && err.message) ? err.message : 'GitHub\'a bağlanılamadı.', false);
         });
       };
 
       el.cloudSyncNowBtn.onclick = function () {
+        var beforeBooks = state.books.length;
+        var beforeFolders = state.folders.length;
+        el.cloudSyncNowBtn.disabled = true;
         showCloudMsg('Eşitleniyor...', true);
         CloudSync.syncAll().then(function () {
-          showCloudMsg('Tüm klasörler, kitaplar ve okuma saatleri GitHub ile eşitlendi.', true);
+          el.cloudSyncNowBtn.disabled = false;
+          var newBooks = state.books.length - beforeBooks;
+          var newFolders = state.folders.length - beforeFolders;
+          var extra = '';
+          if (newBooks > 0 || newFolders > 0) {
+            extra = ' Yeni: ' + Math.max(0, newBooks) + ' kitap, ' + Math.max(0, newFolders) + ' klasör.';
+          }
+          showCloudMsg('Tüm klasörler, kitaplar ve okuma saatleri GitHub ile eşitlendi.' + extra, true);
         }).catch(function (err) {
+          el.cloudSyncNowBtn.disabled = false;
           showCloudMsg((err && err.message) ? err.message : 'Eşitleme başarısız.', false);
         });
       };
 
       el.cloudUploadLocalBtn.onclick = function () {
+        el.cloudUploadLocalBtn.disabled = true;
         showCloudMsg('Yerel kitaplar GitHub\'a yükleniyor...', true);
         CloudSync.uploadAllLocalBooks().then(function (cnt) {
+          el.cloudUploadLocalBtn.disabled = false;
+          hideCloudProgress();
           updateCloudModalUI();
+          if (state.view === 'home') renderHome();
+          else if (state.view === 'folder') renderFolderContents();
           showCloudMsg(cnt > 0 ? (cnt + ' kitap GitHub\'a yüklendi!') : 'Tüm yerel kitapların zaten GitHub\'da.', true);
         }).catch(function (err) {
+          el.cloudUploadLocalBtn.disabled = false;
           hideCloudProgress();
           showCloudMsg((err && err.message) ? err.message : 'Yükleme hatası.', false);
         });
@@ -3060,8 +6119,316 @@
       el.cloudSignOutBtn.onclick = function () {
         CloudSync.signOut();
         updateCloudModalUI();
+        if (state.view === 'home') renderHome();
+        else if (state.view === 'folder') renderFolderContents();
         showCloudMsg('GitHub bağlantısı kesildi. Cihazındaki kitaplar korundu.', true);
       };
 
       // Home & Folder navigation
-// ... existing code ... -->
+      function bindRowActivate(rowEl, fn) {
+        rowEl.onclick = fn;
+        rowEl.onkeydown = function (ev) {
+          if (ev.key === 'Enter' || ev.keyCode === 13) fn();
+        };
+      }
+      bindRowActivate(el.unfiledFolderRow, function () { openFolderView('__unfiled__'); });
+      bindRowActivate(el.allBooksFolderRow, function () { openFolderView('__all__'); });
+
+      el.homeNewFolderBtn.onclick = function () { openFolderModal('create', null); };
+      var staticHintBtn = document.getElementById('hintNewFolderBtn');
+      if (staticHintBtn) staticHintBtn.onclick = function () { openFolderModal('create', null); };
+
+      el.backHomeBtn.onclick = function () { switchView('home'); };
+
+      el.folderHeaderMenuBtn.onclick = function (ev) {
+        ev.stopPropagation();
+        var wasOpen = el.folderHeaderDropdown.classList.contains('open');
+        closeAllFolderDropdowns();
+        if (!wasOpen) el.folderHeaderDropdown.classList.add('open');
+      };
+      el.folderRenameBtn.onclick = function (ev) {
+        ev.stopPropagation();
+        closeAllFolderDropdowns();
+        openFolderModal('rename', state.activeFolderId);
+      };
+      el.folderDeleteBtn.onclick = function (ev) {
+        ev.stopPropagation();
+        closeAllFolderDropdowns();
+        confirmDeleteFolder(state.activeFolderId);
+      };
+
+      // Folder modal
+      el.saveFolderModalBtn.onclick = saveFolderModal;
+      el.cancelFolderModalBtn.onclick = function () { el.folderModal.style.display = 'none'; };
+      el.folderNameInput.onkeydown = function (ev) {
+        if (ev.key === 'Enter' || ev.keyCode === 13) {
+          ev.preventDefault();
+          saveFolderModal();
+        }
+      };
+
+      // Move modal
+      el.closeMoveModalBtn.onclick = function () { el.moveModal.style.display = 'none'; };
+      function quickCreateAndMove() {
+        var name = (el.quickNewFolderInput.value || '').trim();
+        var book = getBookById(state.moveModalBookId);
+        if (!name || !book) return;
+        var existing = null;
+        for (var i = 0; i < state.folders.length; i++) {
+          if ((state.folders[i].name || '').toLowerCase() === name.toLowerCase()) {
+            existing = state.folders[i];
+            break;
+          }
+        }
+        if (!existing) {
+          existing = {
+            id: 'fld_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+            name: name,
+            createdAt: Date.now(),
+            updatedAt: Date.now()
+          };
+          state.folders.push(existing);
+        }
+        book.folderId = existing.id;
+        book.updatedAt = Date.now();
+        persistAllMeta();
+        if (CloudSync.isConnected()) CloudSync.pushBookMeta();
+        el.moveModal.style.display = 'none';
+        if (state.view === 'folder') renderFolderContents();
+        else renderHome();
+      }
+      el.quickCreateMoveBtn.onclick = quickCreateAndMove;
+      el.quickNewFolderInput.onkeydown = function (ev) {
+        if (ev.key === 'Enter' || ev.keyCode === 13) {
+          ev.preventDefault();
+          quickCreateAndMove();
+        }
+      };
+
+      // Confirm modal
+      el.cancelConfirmBtn.onclick = function () {
+        el.confirmModal.style.display = 'none';
+        state.confirmCallback = null;
+      };
+      el.okConfirmBtn.onclick = function () {
+        var cb = state.confirmCallback;
+        state.confirmCallback = null;
+        el.confirmModal.style.display = 'none';
+        if (cb) cb();
+      };
+
+      // PDF password modal
+      el.submitPasswordBtn.onclick = submitPdfPassword;
+      el.cancelPasswordBtn.onclick = cancelPdfPassword;
+      el.pdfPasswordInput.onkeydown = function (ev) {
+        if (ev.key === 'Enter' || ev.keyCode === 13) {
+          ev.preventDefault();
+          submitPdfPassword();
+        }
+      };
+
+      // Close modals when tapping the dark backdrop
+      (function () {
+        var simple = [el.cloudModal, el.folderModal, el.moveModal, el.confirmModal];
+        for (var i = 0; i < simple.length; i++) {
+          (function (m) {
+            m.addEventListener('click', function (ev) {
+              if (ev.target === m) {
+                m.style.display = 'none';
+                if (m === el.confirmModal) state.confirmCallback = null;
+              }
+            }, false);
+          })(simple[i]);
+        }
+        el.passwordModal.addEventListener('click', function (ev) {
+          if (ev.target === el.passwordModal) cancelPdfPassword();
+        }, false);
+      })();
+
+      // Reader top bar
+      el.backFromReaderBtn.onclick = leaveReader;
+      el.toggleSidebarBtn.onclick = function () { toggleSidebar(); };
+      el.quickBookmarkBtn.onclick = toggleQuickBookmark;
+      el.zenModeBtn.onclick = function () { setZen(true); };
+      el.exitZenBtn.onclick = function () { setZen(false); };
+      el.viewSettingsBtn.onclick = function (ev) {
+        ev.stopPropagation();
+        var open = el.settingsPopover.style.display === 'block';
+        el.settingsPopover.style.display = open ? 'none' : 'block';
+      };
+      el.settingsPopover.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+      }, false);
+
+      // View settings
+      el.darkInvertCheck.onchange = function () { applyDarkInvert(el.darkInvertCheck.checked); };
+      el.layoutSingleBtn.onclick = function () { setLayout('single'); };
+      el.layoutSpreadBtn.onclick = function () { setLayout('spread'); };
+      el.coverPageCheck.onchange = function () {
+        state.coverPage = !!el.coverPageCheck.checked;
+        safeSetLS('folio_v2_cover', state.coverPage ? 'true' : 'false');
+        rerenderPdfIfOpen(0);
+      };
+      el.zoomInBtn.onclick = function () { changeZoom(1.2); };
+      el.zoomOutBtn.onclick = function () { changeZoom(1 / 1.2); };
+      el.fitWidthBtn.onclick = function () { setZoomMode('fitWidth'); };
+      el.fitPageBtn.onclick = function () { setZoomMode('fitPage'); };
+
+      el.epubFontIncBtn.onclick = function () {
+        state.epubFontPct = Math.min(200, state.epubFontPct + 10);
+        safeSetLS('folio_v2_epub_font', state.epubFontPct);
+        applyEpubTypography();
+      };
+      el.epubFontDecBtn.onclick = function () {
+        state.epubFontPct = Math.max(70, state.epubFontPct - 10);
+        safeSetLS('folio_v2_epub_font', state.epubFontPct);
+        applyEpubTypography();
+      };
+      el.epubSerifBtn.onclick = function () {
+        state.epubFontFamily = 'serif';
+        safeSetLS('folio_v2_epub_ff', 'serif');
+        applyEpubTypography();
+      };
+      el.epubSansBtn.onclick = function () {
+        state.epubFontFamily = 'sans';
+        safeSetLS('folio_v2_epub_ff', 'sans');
+        applyEpubTypography();
+      };
+
+      // Sidebar tabs & panels
+      (function () {
+        var tabs = document.querySelectorAll('.sidebar-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].onclick = function () { setSidebarTab(this.getAttribute('data-tab')); };
+        }
+      })();
+      el.saveBookmarkBtn.onclick = function () {
+        addBookmark(el.bookmarkLabelInput.value);
+        el.bookmarkLabelInput.value = '';
+      };
+      el.bookmarkLabelInput.onkeydown = function (ev) {
+        if (ev.key === 'Enter' || ev.keyCode === 13) {
+          ev.preventDefault();
+          el.saveBookmarkBtn.onclick();
+        }
+      };
+      el.addNoteBtn.onclick = addNoteFromInput;
+      el.filterCurrentNotesCheck.onchange = renderNotesPanel;
+      el.exportNotesBtn.onclick = exportNotesMarkdown;
+      el.searchBtn.onclick = runBookSearch;
+      el.searchInput.onkeydown = function (ev) {
+        if (ev.key === 'Enter' || ev.keyCode === 13) {
+          ev.preventDefault();
+          runBookSearch();
+        }
+      };
+
+      // Bottom bar navigation
+      el.prevPageBtn.onclick = function () { stepPage(-1); };
+      el.nextPageBtn.onclick = function () { stepPage(1); };
+      el.epubPrevChapBtn.onclick = function () { stepPage(-1); };
+      el.epubNextChapBtn.onclick = function () { stepPage(1); };
+      el.pageJumpInput.onchange = function () { goToLocation(el.pageJumpInput.value); };
+      el.pageJumpInput.onkeydown = function (ev) {
+        if (ev.key === 'Enter' || ev.keyCode === 13) {
+          ev.preventDefault();
+          goToLocation(el.pageJumpInput.value);
+          try { el.pageJumpInput.blur(); } catch (e) {}
+        }
+      };
+      el.pageScrubber.oninput = function () { el.pageJumpInput.value = el.pageScrubber.value; };
+      el.pageScrubber.onchange = function () { goToLocation(el.pageScrubber.value); };
+
+      // Remember EPUB scroll position inside a chapter
+      var epubScrollTimer = null;
+      el.epubContainer.addEventListener('scroll', function () {
+        if (!state.currentBook || state.currentBook.format !== 'epub') return;
+        if (epubScrollTimer) clearTimeout(epubScrollTimer);
+        epubScrollTimer = setTimeout(function () {
+          epubScrollTimer = null;
+          if (!state.currentBook || state.currentBook.format !== 'epub') return;
+          var maxSc = Math.max(0, el.epubContainer.scrollHeight - el.epubContainer.clientHeight);
+          state.currentBook.scrollRatio = maxSc > 0 ? (el.epubContainer.scrollTop / maxSc) : 0;
+          persistAllMeta();
+        }, 400);
+      }, false);
+
+      // Click anywhere closes dropdowns & settings popover
+      document.addEventListener('click', function () {
+        closeAllFolderDropdowns();
+        closeSettingsPopover();
+      }, false);
+
+      // Keyboard shortcuts (desktop / iPad keyboard)
+      document.addEventListener('keydown', function (ev) {
+        var key = ev.key || '';
+        if (key === 'Escape' || key === 'Esc' || ev.keyCode === 27) {
+          if (isAnyModalOpen()) { closeAllModals(); return; }
+          if (el.settingsPopover.style.display === 'block') { closeSettingsPopover(); return; }
+          if (state.view === 'reader' && state.zenMode) { setZen(false); return; }
+          closeAllFolderDropdowns();
+          return;
+        }
+        if (state.view !== 'reader' || isTypingTarget(ev.target) || isAnyModalOpen()) return;
+        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        if (key === 'ArrowRight' || key === 'PageDown' || ev.keyCode === 39 || ev.keyCode === 34) {
+          ev.preventDefault();
+          stepPage(1);
+        } else if (key === 'ArrowLeft' || key === 'PageUp' || ev.keyCode === 37 || ev.keyCode === 33) {
+          ev.preventDefault();
+          stepPage(-1);
+        } else if (key === 's' || key === 'S') {
+          toggleSidebar();
+        } else if (key === 'b' || key === 'B') {
+          toggleQuickBookmark();
+        } else if (key === 'f' || key === 'F') {
+          setZen(!state.zenMode);
+        }
+      }, false);
+
+      // Re-fit PDF pages after rotation / window resize
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          resizeTimer = null;
+          if (state.zoomMode !== 'custom') rerenderPdfIfOpen(0);
+        }, 300);
+      }, false);
+
+      // Save when the app goes to background or closes
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) persistAllMeta();
+      }, false);
+      window.addEventListener('pagehide', function () { persistAllMeta(); }, false);
+
+      // ---------------------------------------------------------------------
+      // 17. STARTUP
+      // ---------------------------------------------------------------------
+      applyTheme(state.theme);
+      applyDarkInvert(state.darkInvert);
+      syncLayoutButtons();
+      applyEpubTypography();
+      updateZoomLabel();
+      setSidebarTab(state.sidebarTab);
+      generateAppleTouchIcon();
+      updateCloudStatusUI();
+      updateTimeDisplays();
+      renderHome();
+
+      var startupDone = false;
+      function finishStartup() {
+        if (startupDone) return;
+        startupDone = true;
+        if (state.view === 'home') renderHome();
+        else if (state.view === 'folder') renderFolderContents();
+        if (CloudSync.isConnected()) {
+          CloudSync.syncAll().catch(function () {});
+        }
+      }
+      initIDB(finishStartup);
+      setTimeout(finishStartup, 3000);
+    })();
+  </script>
+</body>
+</html>
